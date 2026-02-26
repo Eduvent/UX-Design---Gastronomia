@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.plot.ly/plotly-3.1.1.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'deep-black': '#0A0A0A',
+                        'charcoal': '#141414',
+                        'border-gray': '#2A2A2A',
+                        'electric-cyan': '#00F0FF',
+                        'success-green': '#10B981',
+                        'alert-orange': '#F59E0B',
+                        'alert-red': '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-deep-black text-white">
+
+<div id="product-detail-container" class="min-h-screen pb-24">
+    
+    <header id="header" class="sticky top-0 z-40 bg-deep-black border-b border-border-gray px-5 py-4">
+        <div class="flex items-center justify-between">
+            <button class="w-11 h-11 flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left text-white text-xl"></i>
+            </button>
+            <h1 class="text-lg font-bold font-grotesk text-white">Limón Sutil</h1>
+            <button class="w-11 h-11 flex items-center justify-center">
+                <i class="fa-solid fa-pen-to-square text-gray-400 text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <section id="hero-stats" class="px-5 pt-6 pb-4">
+        <div class="grid grid-cols-3 gap-3">
+            
+            <div id="stat-stock" class="bg-charcoal border border-border-gray rounded-xl p-4 text-center">
+                <p class="text-xs text-gray-400 font-inter mb-2">Stock Actual</p>
+                <p class="text-2xl font-bold text-white font-grotesk">2.5</p>
+                <p class="text-sm text-gray-400 font-inter mt-1">kg</p>
+            </div>
+
+            <div id="stat-cost" class="bg-charcoal border border-border-gray rounded-xl p-4 text-center">
+                <p class="text-xs text-gray-400 font-inter mb-2">Costo Prom.</p>
+                <p class="text-2xl font-bold text-electric-cyan font-grotesk">4.20</p>
+                <p class="text-sm text-electric-cyan font-inter mt-1">S/.</p>
+            </div>
+
+            <div id="stat-status" class="bg-charcoal border border-border-gray rounded-xl p-4 text-center flex flex-col items-center justify-center">
+                <p class="text-xs text-gray-400 font-inter mb-2">Estado</p>
+                <div class="px-3 py-1.5 bg-success-green/20 rounded-full flex items-center gap-1.5">
+                    <div class="w-2 h-2 bg-success-green rounded-full"></div>
+                    <span class="text-sm font-semibold text-success-green font-inter">Ok</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="price-trend" class="px-5 pb-6">
+        <div class="bg-charcoal border border-border-gray rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-bold font-grotesk text-white">Tendencia de Costo (30 días)</h2>
+            </div>
+            
+            <div id="price-chart" style="height: 200px;" class="mb-4"></div>
+
+            <div class="flex items-center gap-2 bg-alert-red/10 border border-alert-red/30 rounded-lg px-4 py-3">
+                <i class="fa-solid fa-triangle-exclamation text-alert-red text-lg"></i>
+                <p class="text-sm font-semibold text-alert-red font-inter">Subió 15% esta semana</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="quick-actions" class="px-5 pb-6">
+        <div class="grid grid-cols-2 gap-3">
+            
+            <button id="btn-adjust-stock" class="bg-charcoal border-2 border-border-gray rounded-xl py-4 px-4 flex items-center justify-center gap-2 min-h-[56px]">
+                <i class="fa-solid fa-minus text-gray-400 text-lg"></i>
+                <span class="text-sm font-bold text-white font-inter">Ajustar Stock</span>
+            </button>
+
+            <button id="btn-add-purchase" class="bg-charcoal border-2 border-electric-cyan rounded-xl py-4 px-4 flex items-center justify-center gap-2 min-h-[56px]">
+                <i class="fa-solid fa-plus text-electric-cyan text-lg"></i>
+                <span class="text-sm font-bold text-electric-cyan font-inter">Agregar Compra</span>
+            </button>
+
+        </div>
+    </section>
+
+    <section id="movement-history" class="px-5 pb-6">
+        <h2 class="text-lg font-bold font-grotesk text-white mb-4">Últimos Movimientos</h2>
+
+        <div id="movement-item-1" class="bg-charcoal border border-border-gray rounded-xl p-4 mb-3">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-alert-red/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fa-solid fa-arrow-down text-alert-red text-lg"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-start justify-between mb-1">
+                        <h3 class="text-base font-semibold text-white font-inter">Consumo (Ceviche)</h3>
+                        <span class="text-base font-bold text-alert-red font-grotesk">-500g</span>
+                    </div>
+                    <p class="text-sm text-gray-400 font-inter">Hace 2h</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="movement-item-2" class="bg-charcoal border border-border-gray rounded-xl p-4 mb-3">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-success-green/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fa-solid fa-arrow-up text-success-green text-lg"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-start justify-between mb-1">
+                        <h3 class="text-base font-semibold text-white font-inter">Compra (Makro)</h3>
+                        <span class="text-base font-bold text-success-green font-grotesk">+10kg</span>
+                    </div>
+                    <p class="text-sm text-gray-400 font-inter">Ayer</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="movement-item-3" class="bg-charcoal border border-border-gray rounded-xl p-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-alert-orange/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fa-solid fa-arrow-down text-alert-orange text-lg"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-start justify-between mb-1">
+                        <h3 class="text-base font-semibold text-white font-inter">Merma (Podrido)</h3>
+                        <span class="text-base font-bold text-alert-orange font-grotesk">-200g</span>
+                    </div>
+                    <p class="text-sm text-gray-400 font-inter">Ayer</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-30">
+    <div class="flex items-center justify-around h-20 px-3">
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-house text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-utensils text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">POS</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-box-open text-electric-cyan text-xl"></i>
+            <span class="text-xs font-medium text-electric-cyan font-inter">Stock</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
+        </button>
+    </div>
+</nav>
+
+<script>
+window.addEventListener('load', function() {
+    try {
+        var dates = ['1 Ene', '5 Ene', '10 Ene', '15 Ene', '20 Ene', '25 Ene', '30 Ene'];
+        var prices = [3.50, 3.60, 3.75, 3.90, 4.00, 4.10, 4.20];
+
+        var data = [{
+            type: 'scatter',
+            mode: 'lines',
+            x: dates,
+            y: prices,
+            line: {
+                color: '#EF4444',
+                width: 3,
+                shape: 'spline'
+            },
+            fill: 'tozeroy',
+            fillcolor: 'rgba(239, 68, 68, 0.1)'
+        }];
+
+        var layout = {
+            margin: { t: 10, r: 20, b: 40, l: 45 },
+            plot_bgcolor: '#141414',
+            paper_bgcolor: '#141414',
+            xaxis: {
+                color: '#6B7280',
+                gridcolor: '#2A2A2A',
+                showgrid: false
+            },
+            yaxis: {
+                color: '#6B7280',
+                gridcolor: '#2A2A2A',
+                tickprefix: 'S/. '
+            },
+            showlegend: false,
+            hovermode: 'x unified'
+        };
+
+        var config = {
+            responsive: true,
+            displayModeBar: false,
+            displaylogo: false
+        };
+
+        Plotly.newPlot('price-chart', data, layout, config);
+    } catch(e) {
+        document.getElementById('price-chart').innerHTML = '<div class="flex items-center justify-center h-full text-gray-500 text-sm">Error al cargar gráfico</div>';
+    }
+});
+</script>
+
+</body>
+</html>

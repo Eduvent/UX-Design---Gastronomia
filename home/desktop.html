@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'deep-black': '#0A0A0A',
+                        'charcoal': '#141414',
+                        'border-gray': '#2A2A2A',
+                        'electric-cyan': '#00F0FF',
+                        'success-green': '#10B981',
+                        'alert-orange': '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+        .pulse-glow {
+            animation: pulse-animation 2s infinite;
+        }
+        @keyframes pulse-animation {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="bg-deep-black text-white w-[1440px] h-[1024px] overflow-hidden">
+
+<div id="desktop-layout" class="flex h-full">
+    
+    <aside id="sidebar" class="w-64 bg-charcoal border-r border-border-gray flex flex-col">
+        <div id="sidebar-header" class="p-6 border-b border-border-gray">
+            <h1 class="text-xl font-bold font-grotesk text-white mb-1">GastronomIA</h1>
+            <div class="flex items-center gap-2 bg-deep-black px-3 py-2 rounded-full">
+                <div class="w-2 h-2 bg-success-green rounded-full pulse-glow"></div>
+                <span class="text-xs font-medium text-white">Local: Abierto</span>
+            </div>
+        </div>
+        
+        <nav id="sidebar-nav" class="flex-1 p-4">
+            <ul class="space-y-2">
+                <li>
+                    <button class="w-full flex items-center gap-3 px-4 py-3 bg-electric-cyan/10 text-electric-cyan rounded-xl font-medium text-sm font-inter">
+                        <i class="fa-solid fa-house text-lg"></i>
+                        Dashboard
+                    </button>
+                </li>
+                <li>
+                    <button class="w-full flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-border-gray rounded-xl font-medium text-sm font-inter">
+                        <i class="fa-solid fa-utensils text-lg"></i>
+                        POS
+                    </button>
+                </li>
+                <li>
+                    <button class="w-full flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-border-gray rounded-xl font-medium text-sm font-inter">
+                        <i class="fa-solid fa-box-open text-lg"></i>
+                        Stock
+                    </button>
+                </li>
+                <li>
+                    <button class="w-full flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-border-gray rounded-xl font-medium text-sm font-inter">
+                        <i class="fa-solid fa-robot text-lg"></i>
+                        IA Chat
+                    </button>
+                </li>
+                <li>
+                    <button class="w-full flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-border-gray rounded-xl font-medium text-sm font-inter">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                        Menú
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main id="main-content" class="flex-1 flex flex-col">
+        
+        <header id="header" class="px-8 py-6 border-b border-border-gray">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold font-grotesk text-white">Hola, Chef Marco</h1>
+                    <p class="text-base text-gray-400 mt-1 font-inter">Miércoles, 31 Enero 2026</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="p-3 bg-charcoal border border-border-gray rounded-xl text-gray-400 hover:text-white">
+                        <i class="fa-solid fa-bell text-lg"></i>
+                    </button>
+                    <button class="p-3 bg-charcoal border border-border-gray rounded-xl text-gray-400 hover:text-white">
+                        <i class="fa-solid fa-cog text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div id="dashboard-content" class="flex-1 p-8 overflow-y-auto">
+            
+            <section id="kpi-section" class="mb-8">
+                <div class="grid grid-cols-3 gap-6">
+                    
+                    <div id="kpi-card-1" class="bg-charcoal border border-border-gray rounded-2xl p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <p class="text-sm text-gray-400 font-inter">Venta Hoy</p>
+                                <h3 class="text-4xl font-bold font-grotesk text-white mt-2">S/. 2,450</h3>
+                            </div>
+                            <div class="w-14 h-14 bg-success-green/10 rounded-xl flex items-center justify-center">
+                                <i class="fa-solid fa-arrow-trend-up text-success-green text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="h-16 mb-4">
+                            <svg class="w-full h-full" viewBox="0 0 200 40" preserveAspectRatio="none">
+                                <polyline fill="none" stroke="#10B981" stroke-width="2" points="0,35 25,30 50,28 75,25 100,22 125,18 150,15 175,10 200,8"></polyline>
+                                <polyline fill="url(#gradient)" stroke="none" points="0,35 25,30 50,28 75,25 100,22 125,18 150,15 175,10 200,8 200,40 0,40"></polyline>
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#10B981;stop-opacity:0.3"></stop>
+                                        <stop offset="100%" style="stop-color:#10B981;stop-opacity:0"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium font-inter text-electric-cyan">IA Forecast: S/. 3,100</p>
+                    </div>
+
+                    <div id="kpi-card-2" class="bg-charcoal border border-border-gray rounded-2xl p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <p class="text-sm text-gray-400 font-inter">Ocupación</p>
+                                <h3 class="text-4xl font-bold font-grotesk text-white mt-2">14/20</h3>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center h-32">
+                            <div class="relative w-28 h-28">
+                                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" stroke="#2A2A2A" stroke-width="8" fill="none"></circle>
+                                    <circle cx="50" cy="50" r="40" stroke="#00F0FF" stroke-width="8" fill="none" stroke-dasharray="251.2" stroke-dashoffset="75.36" stroke-linecap="round"></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-2xl font-bold font-grotesk text-electric-cyan">70%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="kpi-card-3" class="bg-charcoal border border-border-gray rounded-2xl p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <p class="text-sm text-gray-400 font-inter">Tiempo Espera</p>
+                                <h3 class="text-4xl font-bold font-grotesk text-white mt-2">12m avg</h3>
+                            </div>
+                            <div class="w-14 h-14 bg-electric-cyan/10 rounded-xl flex items-center justify-center">
+                                <i class="fa-solid fa-clock text-electric-cyan text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-12">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="flex-1 h-3 bg-border-gray rounded-full overflow-hidden">
+                                    <div class="h-full bg-success-green rounded-full" style="width: 65%"></div>
+                                </div>
+                                <span class="text-sm text-gray-400 font-inter">Óptimo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="smart-feed" class="grid grid-cols-2 gap-8">
+                
+                <div id="alerts-column">
+                    <div class="flex items-center gap-3 mb-6">
+                        <h2 class="text-2xl font-bold font-grotesk text-white">Alertas GastronomIA</h2>
+                        <span class="text-2xl">🤖</span>
+                    </div>
+
+                    <div id="alert-card-cost" class="bg-charcoal border border-border-gray rounded-2xl p-6 mb-6">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-14 h-14 bg-red-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-chart-line-down text-red-500 text-2xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold font-grotesk text-white mb-3">Margen en Riesgo: Limón Sutil</h3>
+                                <p class="text-base text-gray-300 font-inter leading-relaxed">El costo subió 25% hoy. Tu margen en 'Ceviche Clásico' bajó al 18%.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <button class="flex-1 bg-electric-cyan text-deep-black font-semibold text-base py-4 px-6 rounded-xl font-inter">
+                                Ajustar Precio
+                            </button>
+                            <button class="flex-1 bg-transparent border border-border-gray text-white font-semibold text-base py-4 px-6 rounded-xl font-inter">
+                                Ignorar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="alert-card-inventory" class="bg-charcoal border border-border-gray rounded-2xl p-6">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-14 h-14 bg-alert-orange/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-box text-alert-orange text-2xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold font-grotesk text-white mb-3">Reposición Sugerida</h3>
+                                <p class="text-base text-gray-300 font-inter leading-relaxed mb-4">Se agotará la Cerveza Pilsen para el viernes. IA sugiere comprar 12 cajas.</p>
+                                <a href="#" class="text-base font-semibold text-electric-cyan font-inter inline-flex items-center gap-2">
+                                    Ver Lista de Compra
+                                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="recommendations-column">
+                    <h2 class="text-2xl font-bold font-grotesk text-white mb-6">Recomendaciones IA</h2>
+                    
+                    <div id="alert-card-recommendation" class="bg-charcoal border border-border-gray rounded-2xl p-6 mb-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 bg-electric-cyan/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-lightbulb text-electric-cyan text-2xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold font-grotesk text-white mb-3">Sugerencia de Menú</h3>
+                                <p class="text-base text-gray-300 font-inter leading-relaxed mb-4">Basado en el clima cálido, IA recomienda promocionar bebidas frías. Incremento esperado: +15%.</p>
+                                <a href="#" class="text-base font-semibold text-electric-cyan font-inter inline-flex items-center gap-2">
+                                    Ver Detalles
+                                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="performance-summary" class="bg-charcoal border border-border-gray rounded-2xl p-6">
+                        <h3 class="text-lg font-bold font-grotesk text-white mb-4">Resumen del Día</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400 font-inter">Platos más vendidos</span>
+                                <span class="text-white font-medium">Ceviche Clásico</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400 font-inter">Mesa promedio</span>
+                                <span class="text-success-green font-medium">S/. 85</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400 font-inter">Eficiencia cocina</span>
+                                <span class="text-success-green font-medium">92%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Ingreso</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'deep-black': '#0A0A0A',
+                        'charcoal': '#141414',
+                        'border-gray': '#2A2A2A',
+                        'electric-cyan': '#00F0FF',
+                        'success-green': '#10B981',
+                        'alert-orange': '#F59E0B',
+                        'purple-custom': '#A855F7'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-deep-black text-white">
+
+<div id="transaction-detail-container" class="min-h-screen pb-6">
+    
+    <header id="header" class="sticky top-0 z-40 bg-deep-black border-b border-border-gray px-5 pt-5 pb-4">
+        <div class="flex items-center gap-3 mb-3">
+            <button id="back-button" class="w-11 h-11 bg-charcoal border border-border-gray rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-arrow-left text-white text-lg"></i>
+            </button>
+            <div class="flex-1 min-w-0">
+                <h1 class="text-xl font-bold font-grotesk text-white">Detalle de Ingreso</h1>
+                <p class="text-sm text-gray-400 font-inter">#TRX-8821</p>
+            </div>
+            <button class="w-11 h-11 bg-charcoal border border-border-gray rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-ellipsis-vertical text-white text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <section id="source-proof-section" class="px-5 pt-6 pb-5">
+        <h2 class="text-xs font-semibold text-gray-500 uppercase tracking-wider font-inter mb-3">Comprobante</h2>
+        <div id="receipt-photo-card" class="bg-charcoal border border-border-gray rounded-2xl p-4">
+            <div class="relative mb-4 rounded-xl overflow-hidden h-48">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/f0ec74de7f-78ad4e42d4434ff29506.png" alt="restaurant receipt invoice from Makro supermarket showing food items, professional photo, clear text, realistic" />
+                <div class="absolute inset-0 bg-gradient-to-t from-deep-black/60 to-transparent"></div>
+                <div class="absolute top-3 right-3">
+                    <span class="px-3 py-1.5 bg-electric-cyan rounded-lg text-xs font-bold text-deep-black font-inter flex items-center gap-1.5">
+                        <i class="fa-solid fa-camera text-[10px]"></i>
+                        Escaneada
+                    </span>
+                </div>
+            </div>
+            <button class="w-full py-3.5 bg-electric-cyan/10 border border-electric-cyan/30 rounded-xl text-sm font-bold text-electric-cyan font-inter flex items-center justify-center gap-2">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                Ver Foto Original
+            </button>
+        </div>
+    </section>
+
+    <section id="metadata-section" class="px-5 pb-5">
+        <h2 class="text-xs font-semibold text-gray-500 uppercase tracking-wider font-inter mb-3">Información</h2>
+        <div id="metadata-grid" class="grid grid-cols-2 gap-3">
+            <div class="bg-charcoal border border-border-gray rounded-xl p-4">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 bg-electric-cyan/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-calendar text-electric-cyan text-sm"></i>
+                    </div>
+                    <p class="text-xs text-gray-500 font-inter">Fecha</p>
+                </div>
+                <p class="text-sm font-semibold text-white font-inter">31 Ene</p>
+                <p class="text-xs text-gray-400 font-inter">10:30 AM</p>
+            </div>
+            <div class="bg-charcoal border border-border-gray rounded-xl p-4">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 bg-purple-custom/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-user text-purple-custom text-sm"></i>
+                    </div>
+                    <p class="text-xs text-gray-500 font-inter">Responsable</p>
+                </div>
+                <p class="text-sm font-semibold text-white font-inter">Chef Marco</p>
+                <p class="text-xs text-gray-400 font-inter">Registrado</p>
+            </div>
+            <div class="bg-charcoal border border-border-gray rounded-xl p-4 col-span-2">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 bg-success-green/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-robot text-success-green text-sm"></i>
+                    </div>
+                    <p class="text-xs text-gray-500 font-inter">Origen</p>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-white font-inter">📷 Escáner IA</p>
+                        <p class="text-xs text-gray-400 font-inter">Procesamiento automático</p>
+                    </div>
+                    <span class="px-2.5 py-1 bg-success-green/10 rounded-lg text-xs font-bold text-success-green font-inter flex items-center gap-1">
+                        <i class="fa-solid fa-check text-[10px]"></i>
+                        98%
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="items-section" class="px-5 pb-5">
+        <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-semibold text-gray-500 uppercase tracking-wider font-inter">Productos Incluidos</h2>
+            <span class="text-xs font-semibold text-electric-cyan font-inter">2 ítems</span>
+        </div>
+        <div id="items-table" class="bg-charcoal border border-border-gray rounded-2xl overflow-hidden">
+            <div class="grid grid-cols-12 gap-2 px-4 py-3 bg-border-gray/30 border-b border-border-gray">
+                <div class="col-span-5">
+                    <p class="text-xs font-bold text-gray-400 uppercase font-inter">Producto</p>
+                </div>
+                <div class="col-span-3 text-center">
+                    <p class="text-xs font-bold text-gray-400 uppercase font-inter">Cant</p>
+                </div>
+                <div class="col-span-4 text-right">
+                    <p class="text-xs font-bold text-gray-400 uppercase font-inter">Costo</p>
+                </div>
+            </div>
+            
+            <div id="item-row-1" class="grid grid-cols-12 gap-2 px-4 py-4 border-b border-border-gray">
+                <div class="col-span-5">
+                    <p class="text-sm font-semibold text-white font-inter mb-0.5">Arroz Costeño</p>
+                    <p class="text-xs text-gray-400 font-inter">Saco x 50kg</p>
+                </div>
+                <div class="col-span-3 text-center flex items-center justify-center">
+                    <span class="px-3 py-1.5 bg-electric-cyan/10 rounded-lg text-sm font-bold text-electric-cyan font-inter">50kg</span>
+                </div>
+                <div class="col-span-4 text-right flex items-center justify-end">
+                    <p class="text-base font-bold text-white font-grotesk">S/. 140.00</p>
+                </div>
+            </div>
+
+            <div id="item-row-2" class="grid grid-cols-12 gap-2 px-4 py-4">
+                <div class="col-span-5">
+                    <p class="text-sm font-semibold text-white font-inter mb-0.5">Aceite Vegetal</p>
+                    <p class="text-xs text-gray-400 font-inter">Botella x 1L</p>
+                </div>
+                <div class="col-span-3 text-center flex items-center justify-center">
+                    <span class="px-3 py-1.5 bg-electric-cyan/10 rounded-lg text-sm font-bold text-electric-cyan font-inter">12u</span>
+                </div>
+                <div class="col-span-4 text-right flex items-center justify-end">
+                    <p class="text-base font-bold text-white font-grotesk">S/. 98.00</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="total-section" class="px-5 pb-6">
+        <div class="bg-gradient-to-br from-electric-cyan/20 via-electric-cyan/10 to-transparent border border-electric-cyan/30 rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+                <p class="text-sm font-semibold text-gray-400 font-inter">Subtotal</p>
+                <p class="text-base font-semibold text-white font-grotesk">S/. 238.00</p>
+            </div>
+            <div class="flex items-center justify-between mb-4 pb-4 border-b border-electric-cyan/20">
+                <p class="text-sm font-semibold text-gray-400 font-inter">IGV (18%)</p>
+                <p class="text-base font-semibold text-white font-grotesk">S/. 42.84</p>
+            </div>
+            <div class="flex items-center justify-between">
+                <p class="text-base font-bold text-white font-inter">Total Ingreso</p>
+                <p class="text-2xl font-bold text-electric-cyan font-grotesk">S/. 280.84</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="footer-actions" class="px-5 pb-6">
+        <div class="space-y-3">
+            <button class="w-full py-4 bg-charcoal border border-border-gray rounded-xl text-sm font-bold text-white font-inter flex items-center justify-center gap-2 min-h-[52px]">
+                <i class="fa-solid fa-pen"></i>
+                Editar Ingreso
+            </button>
+            <button class="w-full py-4 bg-transparent border border-red-500/30 rounded-xl text-sm font-bold text-red-500 font-inter flex items-center justify-center gap-2 min-h-[52px]">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Reportar Error
+            </button>
+        </div>
+    </section>
+
+    <section id="activity-log-section" class="px-5 pb-6">
+        <h2 class="text-xs font-semibold text-gray-500 uppercase tracking-wider font-inter mb-3">Historial de Actividad</h2>
+        <div class="space-y-3">
+            <div id="activity-1" class="flex items-start gap-3">
+                <div class="w-2 h-2 bg-success-green rounded-full mt-2 flex-shrink-0"></div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-white font-inter mb-0.5">Ingreso validado</p>
+                    <p class="text-xs text-gray-400 font-inter">Por Chef Marco • 31 Ene, 10:32 AM</p>
+                </div>
+            </div>
+            <div id="activity-2" class="flex items-start gap-3">
+                <div class="w-2 h-2 bg-electric-cyan rounded-full mt-2 flex-shrink-0"></div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-white font-inter mb-0.5">Factura procesada por IA</p>
+                    <p class="text-xs text-gray-400 font-inter">Confianza: 98% • 31 Ene, 10:30 AM</p>
+                </div>
+            </div>
+            <div id="activity-3" class="flex items-start gap-3">
+                <div class="w-2 h-2 bg-purple-custom rounded-full mt-2 flex-shrink-0"></div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-white font-inter mb-0.5">Foto subida</p>
+                    <p class="text-xs text-gray-400 font-inter">Por Chef Marco • 31 Ene, 10:30 AM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-30">
+    <div class="flex items-center justify-around h-20 px-3">
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-house text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-utensils text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">POS</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-box-open text-electric-cyan text-xl"></i>
+            <span class="text-xs font-medium text-electric-cyan font-inter">Stock</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
+        </button>
+    </div>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'deep-black': '#0A0A0A',
+                        'charcoal': '#141414',
+                        'border-gray': '#2A2A2A',
+                        'electric-cyan': '#00F0FF',
+                        'success-green': '#10B981',
+                        'alert-orange': '#F59E0B',
+                        'whatsapp-green': '#25D366'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-deep-black text-white">
+
+<div id="market-planning-container" class="min-h-screen pb-32">
+    
+    <header id="header" class="sticky top-0 z-40 bg-deep-black border-b border-border-gray">
+        <div class="px-5 pt-5 pb-4">
+            <div class="flex items-center justify-between mb-4">
+                <button class="w-11 h-11 flex items-center justify-center">
+                    <i class="fa-solid fa-chevron-left text-white text-xl"></i>
+                </button>
+                <h1 class="text-lg font-bold font-grotesk text-white">Planificar Compra</h1>
+                <div class="w-11"></div>
+            </div>
+
+            <div class="flex items-center gap-2 mb-4">
+                <button class="flex-1 bg-charcoal text-gray-400 border border-border-gray rounded-xl py-3.5 px-4 font-semibold font-inter text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-industry text-base"></i>
+                    Proveedores
+                </button>
+                <button class="flex-1 bg-electric-cyan text-deep-black rounded-xl py-3.5 px-4 font-bold font-inter text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-carrot text-base"></i>
+                    Mercado
+                </button>
+            </div>
+
+            <div class="text-right">
+                <p class="text-sm text-gray-400 font-inter">Total Est:</p>
+                <p class="text-xl font-bold text-electric-cyan font-grotesk">S/. 342.00</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="ai-suggestion-banner" class="px-5 pt-5">
+        <div class="bg-gradient-to-r from-electric-cyan/10 via-electric-cyan/5 to-transparent border border-electric-cyan/30 rounded-2xl p-4 flex items-start gap-3">
+            <div class="w-10 h-10 bg-electric-cyan/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-brain text-electric-cyan text-lg"></i>
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-semibold text-white font-inter mb-1">IA agregó 'Hierba Luisa' por alta demanda de emoliente.</p>
+                <p class="text-xs text-gray-400 font-inter">Basado en ventas de esta semana</p>
+            </div>
+            <button class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-xmark text-gray-400 text-lg"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="checklist-section" class="px-5 pt-6 pb-6">
+        
+        <div id="category-verduras" class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold font-grotesk text-white">Verduras</h2>
+                <span class="text-sm text-gray-400 font-inter">3 ítems</span>
+            </div>
+
+            <div class="space-y-3">
+                <div id="item-limon-pending" class="bg-charcoal border border-border-gray rounded-2xl p-4 flex items-center gap-4">
+                    <button class="w-7 h-7 border-2 border-gray-400 rounded-lg flex items-center justify-center flex-shrink-0">
+                    </button>
+                    <div class="flex-1">
+                        <h3 class="text-base font-semibold text-white font-inter mb-1">Limón Sutil (Malla)</h3>
+                        <p class="text-sm text-gray-400 font-inter">20kg aprox</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold text-white font-grotesk">S/. 80</p>
+                    </div>
+                </div>
+
+                <div id="item-cebolla-checked" class="bg-charcoal/50 border border-border-gray rounded-2xl p-4 flex items-center gap-4 opacity-60">
+                    <button class="w-7 h-7 bg-success-green border-2 border-success-green rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-check text-white text-sm"></i>
+                    </button>
+                    <div class="flex-1">
+                        <h3 class="text-base font-semibold text-white font-inter mb-1 line-through">Cebolla Roja</h3>
+                        <p class="text-sm text-gray-400 font-inter line-through">15kg aprox</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold text-white font-grotesk line-through">S/. 45</p>
+                    </div>
+                </div>
+
+                <div id="item-aji-new" class="bg-charcoal border-2 border-electric-cyan/40 rounded-2xl p-4">
+                    <div class="flex items-center gap-4 mb-3">
+                        <button class="w-7 h-7 border-2 border-gray-400 rounded-lg flex items-center justify-center flex-shrink-0">
+                        </button>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h3 class="text-base font-semibold text-white font-inter">Ají Limo</h3>
+                                <span class="px-2 py-0.5 bg-electric-cyan/20 border border-electric-cyan/40 rounded-full text-xs font-semibold text-electric-cyan font-inter">Nuevo</span>
+                            </div>
+                            <p class="text-sm text-gray-400 font-inter">Cantidad por definir</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between bg-deep-black/50 rounded-xl p-3">
+                        <button class="w-11 h-11 bg-charcoal border border-border-gray rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-minus text-white text-base"></i>
+                        </button>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-white font-grotesk">2</p>
+                            <p class="text-xs text-gray-400 font-inter">kg</p>
+                        </div>
+                        <button class="w-11 h-11 bg-electric-cyan rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-plus text-deep-black text-base"></i>
+                        </button>
+                    </div>
+                    <div class="mt-3 text-right">
+                        <p class="text-sm text-gray-400 font-inter">Precio est.</p>
+                        <p class="text-xl font-bold text-electric-cyan font-grotesk">S/. 24</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="category-frutas" class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold font-grotesk text-white">Frutas</h2>
+                <span class="text-sm text-gray-400 font-inter">2 ítems</span>
+            </div>
+
+            <div class="space-y-3">
+                <div id="item-papaya-pending" class="bg-charcoal border border-border-gray rounded-2xl p-4 flex items-center gap-4">
+                    <button class="w-7 h-7 border-2 border-gray-400 rounded-lg flex items-center justify-center flex-shrink-0">
+                    </button>
+                    <div class="flex-1">
+                        <h3 class="text-base font-semibold text-white font-inter mb-1">Papaya Arequipeña</h3>
+                        <p class="text-sm text-gray-400 font-inter">12 unidades</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold text-white font-grotesk">S/. 36</p>
+                    </div>
+                </div>
+
+                <div id="item-platano-checked" class="bg-charcoal/50 border border-border-gray rounded-2xl p-4 flex items-center gap-4 opacity-60">
+                    <button class="w-7 h-7 bg-success-green border-2 border-success-green rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-check text-white text-sm"></i>
+                    </button>
+                    <div class="flex-1">
+                        <h3 class="text-base font-semibold text-white font-inter mb-1 line-through">Plátano de Seda</h3>
+                        <p class="text-sm text-gray-400 font-inter line-through">25kg aprox</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold text-white font-grotesk line-through">S/. 50</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="category-hierbas" class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold font-grotesk text-white">Hierbas & Especias</h2>
+                <span class="text-sm text-gray-400 font-inter">3 ítems</span>
+            </div>
+
+            <div class="space-y-3">
+                <div id="item-hierba-ai" class="bg-gradient-to-r from-electric-cyan/10 to-transparent border-2 border-electric-cyan/40 rounded-2xl p-4">
+                    <div class="flex items-center gap-4 mb-2">
+                        <button class="w-7 h-7 border-2 border-gray-400 rounded-lg flex items-center justify-center flex-shrink-0">
+                        </button>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h3 class="text-base font-semibold text-white font-inter">Hierba Luisa</h3>
+                                <div class="flex items-center gap-1 px-2 py-0.5 bg-electric-cyan/20 border border-electric-cyan/40 rounded-full">
+                                    <i class="fa-solid fa-sparkles text-electric-cyan text-xs"></i>
+                                    <span class="text-xs font-semibold text-electric-cyan font-inter">IA</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-400 font-inter">10 atados</p>
+                        </div>
+                    </div>
+                    <div class="bg-electric-cyan/5 border border-electric-cyan/20 rounded-xl p-3 flex items-start gap-2">
+                        <i class="fa-solid fa-lightbulb text-electric-cyan text-sm mt-0.5"></i>
+                        <p class="text-xs text-gray-300 font-inter">Demanda de emoliente aumentó 35% esta semana</p>
+                    </div>
+                    <div class="mt-3 text-right">
+                        <p class="text-lg font-bold text-white font-grotesk">S/. 15</p>
+                    </div>
+                </div>
+
+                <div id="item-culantro-pending" class="bg-charcoal border border-border-gray rounded-2xl p-4 flex items-center gap-4">
+                    <button class="w-7 h-7 border-2 border-gray-400 rounded-lg flex items-center justify-center flex-shrink-0">
+                    </button>
+                    <div class="flex-1">
+                        <h3 class="text-base font-semibold text-white font-inter mb-1">Culantro Fresco</h3>
+                        <p class="text-sm text-gray-400 font-inter">8 atados</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold text-white font-grotesk">S/. 12</p>
+                    </div>
+                </div>
+
+                <div id="item-oregano-checked" class="bg-charcoal/50 border border-border-gray rounded-2xl p-4 flex items-center gap-4 opacity-60">
+                    <button class="w-7 h-7 bg-success-green border-2 border-success-green rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-check text-white text-sm"></i>
+                    </button>
+                    <div class="flex-1">
+                        <h3 class="text-base font-semibold text-white font-inter mb-1 line-through">Orégano Seco</h3>
+                        <p class="text-sm text-gray-400 font-inter line-through">500g</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold text-white font-grotesk line-through">S/. 8</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="category-tuberculos" class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold font-grotesk text-white">Tubérculos</h2>
+                <span class="text-sm text-gray-400 font-inter">2 ítems</span>
+            </div>
+
+            <div class="space-y-3">
+                <div id="item-papa-pending" class="bg-charcoal border border-border-gray rounded-2xl p-4 flex items-center gap-4">
+                    <button class="w-7 h-7 border-2 border-gray-400 rounded-lg flex items-center justify-center flex-shrink-0">
+                    </button>
+                    <div class="flex-1">
+                        <h3 class="text-base font-semibold text-white font-inter mb-1">Papa Blanca</h3>
+                        <p class="text-sm text-gray-400 font-inter">30kg aprox</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold text-white font-grotesk">S/. 42</p>
+                    </div>
+                </div>
+
+                <div id="item-camote-pending" class="bg-charcoal border border-border-gray rounded-2xl p-4 flex items-center gap-4">
+                    <button class="w-7 h-7 border-2 border-gray-400 rounded-lg flex items-center justify-center flex-shrink-0">
+                    </button>
+                    <div class="flex-1">
+                        <h3 class="text-base font-semibold text-white font-inter mb-1">Camote Amarillo</h3>
+                        <p class="text-sm text-gray-400 font-inter">15kg aprox</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold text-white font-grotesk">S/. 30</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="summary-card" class="bg-gradient-to-br from-charcoal to-charcoal/50 border-2 border-electric-cyan/30 rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold font-grotesk text-white">Resumen de Compra</h3>
+                <i class="fa-solid fa-receipt text-electric-cyan text-lg"></i>
+            </div>
+            <div class="space-y-2 mb-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-400 font-inter">Total ítems:</span>
+                    <span class="text-sm font-semibold text-white font-inter">10</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-400 font-inter">Completados:</span>
+                    <span class="text-sm font-semibold text-success-green font-inter">3</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-400 font-inter">Pendientes:</span>
+                    <span class="text-sm font-semibold text-alert-orange font-inter">7</span>
+                </div>
+            </div>
+            <div class="h-px bg-border-gray mb-4"></div>
+            <div class="flex items-center justify-between">
+                <span class="text-base font-semibold text-white font-inter">Total Estimado:</span>
+                <span class="text-2xl font-bold text-electric-cyan font-grotesk">S/. 342</span>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+<button id="fab-add-item" class="fixed bottom-28 right-5 w-14 h-14 bg-electric-cyan rounded-full flex items-center justify-center shadow-2xl z-40">
+    <i class="fa-solid fa-plus text-deep-black text-2xl"></i>
+</button>
+
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-30">
+    <div class="flex items-center justify-around h-20 px-3">
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-house text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-utensils text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">POS</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-box-open text-electric-cyan text-xl"></i>
+            <span class="text-xs font-medium text-electric-cyan font-inter">Stock</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
+        </button>
+    </div>
+</nav>
+
+<script>
+window.addEventListener('load', function() {
+    const checkboxes = document.querySelectorAll('#checklist-section button[class*="w-7 h-7"]');
+    
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('click', function() {
+            const parentItem = this.closest('[id^="item-"]');
+            const isChecked = this.classList.contains('bg-success-green');
+            
+            if (isChecked) {
+                this.classList.remove('bg-success-green', 'border-success-green');
+                this.classList.add('border-gray-400');
+                this.innerHTML = '';
+                parentItem.classList.remove('bg-charcoal/50', 'opacity-60');
+                parentItem.classList.add('bg-charcoal');
+                
+                const texts = parentItem.querySelectorAll('.line-through');
+                texts.forEach(text => text.classList.remove('line-through'));
+            } else {
+                this.classList.add('bg-success-green', 'border-success-green');
+                this.classList.remove('border-gray-400');
+                this.innerHTML = '<i class="fa-solid fa-check text-white text-sm"></i>';
+                parentItem.classList.add('bg-charcoal/50', 'opacity-60');
+                parentItem.classList.remove('bg-charcoal');
+                
+                const h3 = parentItem.querySelector('h3');
+                const p = parentItem.querySelector('p');
+                const price = parentItem.querySelector('.text-right p');
+                if (h3) h3.classList.add('line-through');
+                if (p) p.classList.add('line-through');
+                if (price) price.classList.add('line-through');
+            }
+        });
+    });
+
+    const minusBtn = document.querySelector('#item-aji-new button:first-of-type');
+    const plusBtn = document.querySelector('#item-aji-new button:last-of-type');
+    const quantityDisplay = document.querySelector('#item-aji-new .text-2xl');
+    const priceDisplay = document.querySelector('#item-aji-new .text-xl');
+    
+    let quantity = 2;
+    const pricePerKg = 12;
+    
+    minusBtn.addEventListener('click', function() {
+        if (quantity > 1) {
+            quantity--;
+            quantityDisplay.textContent = quantity;
+            priceDisplay.textContent = 'S/. ' + (quantity * pricePerKg);
+        }
+    });
+    
+    plusBtn.addEventListener('click', function() {
+        quantity++;
+        quantityDisplay.textContent = quantity;
+        priceDisplay.textContent = 'S/. ' + (quantity * pricePerKg);
+    });
+
+    const dismissBtn = document.querySelector('#ai-suggestion-banner button');
+    dismissBtn.addEventListener('click', function() {
+        document.getElementById('ai-suggestion-banner').style.display = 'none';
+    });
+});
+</script>
+
+</body>
+</html>

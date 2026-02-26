@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimiento Rápido</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'deep-black': '#0A0A0A',
+                        'charcoal': '#141414',
+                        'border-gray': '#2A2A2A',
+                        'electric-cyan': '#00F0FF',
+                        'success-green': '#10B981',
+                        'alert-orange': '#F59E0B',
+                        'danger-red': '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-deep-black text-white">
+
+<div id="modal-overlay" class="fixed inset-0 bg-black/80 z-50 flex items-end">
+    
+    <div id="modal-container" class="w-full bg-charcoal rounded-t-3xl max-h-[90vh] overflow-y-auto">
+        
+        <header id="modal-header" class="sticky top-0 bg-charcoal border-b border-border-gray px-5 py-5 flex items-center justify-between z-10">
+            <h1 class="text-xl font-bold font-grotesk text-white">Movimiento Rápido</h1>
+            <button id="close-button" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-border-gray transition-colors">
+                <i class="fa-solid fa-xmark text-gray-400 text-2xl"></i>
+            </button>
+        </header>
+
+        <div id="modal-content" class="px-5 py-6">
+            
+            <section id="operation-type-section" class="mb-8">
+                <label class="block text-sm font-semibold text-gray-400 font-inter mb-3">Tipo de Operación</label>
+                <div class="bg-deep-black rounded-xl p-1.5 flex gap-1.5">
+                    <button id="entrada-button" class="flex-1 py-4 rounded-lg text-sm font-bold font-inter transition-all bg-transparent text-gray-400">
+                        <i class="fa-solid fa-arrow-up text-base mr-2"></i>
+                        Entrada (Compra)
+                    </button>
+                    <button id="salida-button" class="flex-1 py-4 rounded-lg text-sm font-bold font-inter transition-all bg-danger-red text-white">
+                        <i class="fa-solid fa-arrow-down text-base mr-2"></i>
+                        Salida (Merma/Uso)
+                    </button>
+                </div>
+            </section>
+
+            <section id="product-selector-section" class="mb-8">
+                <label class="block text-sm font-semibold text-gray-400 font-inter mb-3">Producto</label>
+                <div class="relative">
+                    <input type="text" value="Vino Blanco Tabernero" class="w-full bg-deep-black border-2 border-border-gray rounded-xl py-4 pl-12 pr-4 text-base text-white font-inter focus:outline-none focus:border-electric-cyan">
+                    <i class="fa-solid fa-magnifying-glass text-gray-500 text-lg absolute left-4 top-1/2 -translate-y-1/2"></i>
+                </div>
+            </section>
+
+            <section id="quantity-section" class="mb-8">
+                <label class="block text-sm font-semibold text-gray-400 font-inter mb-3">Cantidad</label>
+                
+                <div class="bg-deep-black border-2 border-danger-red/50 rounded-2xl p-6">
+                    <div class="text-center mb-6">
+                        <div class="text-6xl font-bold font-grotesk text-danger-red mb-2">- 1</div>
+                        <div class="inline-flex items-center gap-2 bg-charcoal border border-border-gray rounded-lg px-4 py-2">
+                            <span class="text-sm font-medium text-white font-inter">Botella</span>
+                            <i class="fa-solid fa-chevron-down text-gray-400 text-xs"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-4">
+                        <button id="decrease-button" class="w-14 h-14 bg-charcoal border-2 border-border-gray rounded-xl flex items-center justify-center hover:border-electric-cyan transition-colors">
+                            <i class="fa-solid fa-minus text-white text-xl"></i>
+                        </button>
+                        
+                        <div class="w-20 h-14 bg-charcoal border-2 border-border-gray rounded-xl flex items-center justify-center">
+                            <span class="text-2xl font-bold font-grotesk text-white">1</span>
+                        </div>
+                        
+                        <button id="increase-button" class="w-14 h-14 bg-charcoal border-2 border-border-gray rounded-xl flex items-center justify-center hover:border-electric-cyan transition-colors">
+                            <i class="fa-solid fa-plus text-white text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reason-section" class="mb-32">
+                <label class="block text-sm font-semibold text-gray-400 font-inter mb-3">Motivo</label>
+                <div class="flex flex-wrap gap-2">
+                    <button class="px-5 py-3 bg-deep-black border-2 border-border-gray rounded-xl text-sm font-semibold text-gray-400 font-inter hover:border-electric-cyan transition-colors">
+                        Cocina
+                    </button>
+                    <button class="px-5 py-3 bg-deep-black border-2 border-border-gray rounded-xl text-sm font-semibold text-gray-400 font-inter hover:border-electric-cyan transition-colors">
+                        Barra
+                    </button>
+                    <button class="px-5 py-3 bg-danger-red/10 border-2 border-danger-red rounded-xl text-sm font-semibold text-danger-red font-inter">
+                        <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>
+                        Merma/Rotura
+                    </button>
+                    <button class="px-5 py-3 bg-deep-black border-2 border-border-gray rounded-xl text-sm font-semibold text-gray-400 font-inter hover:border-electric-cyan transition-colors">
+                        Degustación
+                    </button>
+                </div>
+            </section>
+
+        </div>
+
+        <footer id="modal-footer" class="sticky bottom-0 bg-charcoal border-t border-border-gray px-5 py-5">
+            <button id="confirm-button" class="w-full py-5 bg-danger-red rounded-xl text-base font-bold text-white font-grotesk hover:bg-danger-red/90 transition-colors">
+                Confirmar Ajuste
+            </button>
+        </footer>
+
+    </div>
+
+</div>
+
+<script>
+    document.getElementById('close-button').addEventListener('click', function() {
+        document.getElementById('modal-overlay').style.display = 'none';
+    });
+
+    document.getElementById('entrada-button').addEventListener('click', function() {
+        this.classList.add('bg-electric-cyan', 'text-deep-black');
+        this.classList.remove('bg-transparent', 'text-gray-400');
+        document.getElementById('salida-button').classList.remove('bg-danger-red', 'text-white');
+        document.getElementById('salida-button').classList.add('bg-transparent', 'text-gray-400');
+        document.getElementById('confirm-button').classList.remove('bg-danger-red', 'hover:bg-danger-red/90');
+        document.getElementById('confirm-button').classList.add('bg-electric-cyan', 'hover:bg-electric-cyan/90');
+        document.getElementById('confirm-button').classList.add('text-deep-black');
+        document.getElementById('confirm-button').classList.remove('text-white');
+        document.querySelector('#quantity-section .text-6xl').classList.remove('text-danger-red');
+        document.querySelector('#quantity-section .text-6xl').classList.add('text-electric-cyan');
+        document.querySelector('#quantity-section .text-6xl').textContent = '+ 1';
+        document.querySelector('#quantity-section .bg-deep-black').classList.remove('border-danger-red/50');
+        document.querySelector('#quantity-section .bg-deep-black').classList.add('border-electric-cyan/50');
+    });
+
+    document.getElementById('salida-button').addEventListener('click', function() {
+        this.classList.add('bg-danger-red', 'text-white');
+        this.classList.remove('bg-transparent', 'text-gray-400');
+        document.getElementById('entrada-button').classList.remove('bg-electric-cyan', 'text-deep-black');
+        document.getElementById('entrada-button').classList.add('bg-transparent', 'text-gray-400');
+        document.getElementById('confirm-button').classList.add('bg-danger-red', 'hover:bg-danger-red/90');
+        document.getElementById('confirm-button').classList.remove('bg-electric-cyan', 'hover:bg-electric-cyan/90');
+        document.getElementById('confirm-button').classList.add('text-white');
+        document.getElementById('confirm-button').classList.remove('text-deep-black');
+        document.querySelector('#quantity-section .text-6xl').classList.add('text-danger-red');
+        document.querySelector('#quantity-section .text-6xl').classList.remove('text-electric-cyan');
+        document.querySelector('#quantity-section .text-6xl').textContent = '- 1';
+        document.querySelector('#quantity-section .bg-deep-black').classList.add('border-danger-red/50');
+        document.querySelector('#quantity-section .bg-deep-black').classList.remove('border-electric-cyan/50');
+    });
+
+    let quantity = 1;
+    document.getElementById('decrease-button').addEventListener('click', function() {
+        if (quantity > 1) {
+            quantity--;
+            document.querySelector('#quantity-section .w-20 span').textContent = quantity;
+            const prefix = document.getElementById('salida-button').classList.contains('bg-danger-red') ? '- ' : '+ ';
+            document.querySelector('#quantity-section .text-6xl').textContent = prefix + quantity;
+        }
+    });
+
+    document.getElementById('increase-button').addEventListener('click', function() {
+        quantity++;
+        document.querySelector('#quantity-section .w-20 span').textContent = quantity;
+        const prefix = document.getElementById('salida-button').classList.contains('bg-danger-red') ? '- ' : '+ ';
+        document.querySelector('#quantity-section .text-6xl').textContent = prefix + quantity;
+    });
+</script>
+
+</body>
+</html>

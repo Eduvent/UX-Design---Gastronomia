@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Ingreso</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'deep-black': '#0A0A0A',
+                        'charcoal': '#141414',
+                        'border-gray': '#2A2A2A',
+                        'electric-cyan': '#00F0FF',
+                        'success-green': '#10B981',
+                        'alert-orange': '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+        .dashed-dropzone {
+            border: 3px dashed #2A2A2A;
+            transition: all 0.3s ease;
+        }
+        .dashed-dropzone:active {
+            border-color: #00F0FF;
+            background: rgba(0, 240, 255, 0.05);
+        }
+        .upload-button {
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .upload-button:active {
+            transform: scale(0.95);
+        }
+        .progress-bar {
+            animation: progress 2s ease-in-out infinite;
+        }
+        @keyframes progress {
+            0% { width: 20%; }
+            50% { width: 50%; }
+            100% { width: 20%; }
+        }
+    </style>
+</head>
+<body class="bg-deep-black text-white">
+
+<div id="stock-entry-screen" class="min-h-screen">
+    
+    <header id="header" class="sticky top-0 z-40 bg-deep-black border-b border-border-gray px-5 py-5">
+        <div class="flex items-center justify-between mb-4">
+            <h1 class="text-2xl font-bold font-grotesk text-white">Nuevo Ingreso</h1>
+            <button class="w-12 h-12 bg-charcoal border border-border-gray rounded-xl flex items-center justify-center min-w-[44px] min-h-[44px]">
+                <i class="fa-solid fa-xmark text-gray-400 text-xl"></i>
+            </button>
+        </div>
+        <p class="text-sm text-gray-400 font-inter">Selecciona el origen de la compra</p>
+    </header>
+
+    <section id="magic-upload-hero" class="px-5 py-6">
+        <div class="dashed-dropzone bg-gradient-to-br from-charcoal/50 to-electric-cyan/5 rounded-3xl p-6">
+            
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-electric-cyan/10 rounded-2xl mb-4">
+                    <i class="fa-solid fa-wand-magic-sparkles text-electric-cyan text-3xl"></i>
+                </div>
+                <h2 class="text-xl font-bold font-grotesk text-white mb-2">Magic Upload (IA)</h2>
+                <p class="text-sm text-gray-400 font-inter leading-relaxed px-4">Procesa boletas, facturas o guías automáticamente</p>
+            </div>
+
+            <div id="upload-actions-grid" class="space-y-3">
+                
+                <button class="upload-button w-full bg-electric-cyan hover:bg-electric-cyan/90 rounded-2xl p-5 flex items-center gap-4 min-h-[68px]">
+                    <div class="w-12 h-12 bg-deep-black/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-camera text-deep-black text-2xl"></i>
+                    </div>
+                    <div class="flex-1 text-left">
+                        <h3 class="text-base font-bold text-deep-black font-grotesk">Escanear</h3>
+                        <p class="text-xs text-deep-black/70 font-inter">Abre la cámara</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-deep-black text-lg"></i>
+                </button>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="upload-button bg-charcoal border-2 border-border-gray rounded-2xl p-4 flex flex-col items-center justify-center gap-3 min-h-[120px]">
+                        <div class="w-12 h-12 bg-electric-cyan/10 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-image text-electric-cyan text-2xl"></i>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-sm font-bold text-white font-grotesk mb-1">Galería</h3>
+                            <p class="text-xs text-gray-400 font-inter">Subir foto</p>
+                        </div>
+                    </button>
+
+                    <button class="upload-button bg-charcoal border-2 border-border-gray rounded-2xl p-4 flex flex-col items-center justify-center gap-3 min-h-[120px]">
+                        <div class="w-12 h-12 bg-electric-cyan/10 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-file-pdf text-electric-cyan text-2xl"></i>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-sm font-bold text-white font-grotesk mb-1">PDF/XML</h3>
+                            <p class="text-xs text-gray-400 font-inter">Subir archivo</p>
+                        </div>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="divider-section" class="px-5 py-4">
+        <div class="flex items-center gap-4">
+            <div class="flex-1 h-px bg-border-gray"></div>
+            <span class="text-sm text-gray-500 font-inter">O ingresa manualmente</span>
+            <div class="flex-1 h-px bg-border-gray"></div>
+        </div>
+    </section>
+
+    <section id="manual-entry-option" class="px-5 pb-6">
+        <button class="w-full bg-charcoal border-2 border-border-gray rounded-2xl p-5 flex items-center gap-4 min-h-[68px]">
+            <div class="w-12 h-12 bg-electric-cyan/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-keyboard text-electric-cyan text-2xl"></i>
+            </div>
+            <div class="flex-1 text-left">
+                <h3 class="text-base font-bold text-white font-grotesk mb-1">Formulario Manual</h3>
+                <p class="text-xs text-gray-400 font-inter">Ingresa los datos tú mismo</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-gray-400 text-lg"></i>
+        </button>
+    </section>
+
+    <section id="recent-uploads" class="px-5 pb-8">
+        <div class="flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-clock-rotate-left text-gray-400 text-base"></i>
+            <h2 class="text-base font-bold font-grotesk text-white">Recientes</h2>
+        </div>
+
+        <div id="upload-item-1" class="bg-charcoal border border-border-gray rounded-xl p-4 mb-3">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-alert-orange/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                    <i class="fa-solid fa-file-invoice text-alert-orange text-lg"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="text-sm font-semibold text-white font-inter mb-1 truncate">Factura_Makro_001.jpg</h4>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xs text-alert-orange font-inter font-medium">Procesando...</span>
+                        <span class="text-xs text-gray-500 font-inter">20%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-border-gray rounded-full overflow-hidden">
+                        <div class="progress-bar h-full bg-alert-orange rounded-full" style="width: 20%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="upload-item-2" class="bg-charcoal border border-border-gray rounded-xl p-4 mb-3">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-success-green/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                    <i class="fa-solid fa-circle-check text-success-green text-lg"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="text-sm font-semibold text-white font-inter mb-1 truncate">Boleta_Metro_045.pdf</h4>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-success-green font-inter font-medium">Completado</span>
+                        <span class="text-xs text-gray-500 font-inter">Hace 2 min</span>
+                    </div>
+                </div>
+                <button class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-chevron-right text-gray-500 text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="upload-item-3" class="bg-charcoal border border-border-gray rounded-xl p-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-success-green/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                    <i class="fa-solid fa-circle-check text-success-green text-lg"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="text-sm font-semibold text-white font-inter mb-1 truncate">Guia_Tottus_089.jpg</h4>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-success-green font-inter font-medium">Completado</span>
+                        <span class="text-xs text-gray-500 font-inter">Hace 1 hora</span>
+                    </div>
+                </div>
+                <button class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-chevron-right text-gray-500 text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="tips-section" class="px-5 pb-24">
+        <div class="bg-electric-cyan/5 border border-electric-cyan/20 rounded-2xl p-5">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-electric-cyan/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-lightbulb text-electric-cyan text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold font-grotesk text-white mb-2">Tip del Chef</h3>
+                    <p class="text-xs text-gray-300 font-inter leading-relaxed">Asegúrate de que la imagen esté bien iluminada y sin reflejos para un mejor resultado de procesamiento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-30">
+    <div class="flex items-center justify-around h-20 px-3">
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-house text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-utensils text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">POS</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-box-open text-electric-cyan text-xl"></i>
+            <span class="text-xs font-medium text-electric-cyan font-inter">Stock</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+            <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
+        </button>
+    </div>
+</nav>
+
+</body>
+</html>
