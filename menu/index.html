@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu & Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'deep-black': '#0A0A0A',
+                        'charcoal': '#141414',
+                        'border-gray': '#2A2A2A',
+                        'electric-cyan': '#00F0FF',
+                        'success-green': '#10B981',
+                        'alert-orange': '#F59E0B',
+                        'neon-blue': '#3B82F6',
+                        'alert-red': '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-sheet {
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .modal-overlay.active .modal-sheet {
+            transform: translateY(0);
+        }
+        .toast-notification {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-deep-black text-white">
+
+<div id="menu-settings-container" class="min-h-screen pb-24">
+    
+    <header id="header" class="px-5 pt-6 pb-4 border-b border-border-gray sticky top-0 bg-deep-black z-40">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-electric-cyan bg-opacity-20 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-bars text-electric-cyan text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold font-grotesk text-white">Menú & Ajustes</h1>
+                    <p class="text-xs text-gray-400 font-inter">Configuración del sistema</p>
+                </div>
+            </div>
+            <button id="notification-btn" class="w-10 h-10 bg-charcoal border border-border-gray rounded-xl flex items-center justify-center relative min-h-[44px] min-w-[44px]">
+                <i class="fa-solid fa-bell text-gray-400"></i>
+                <span class="absolute -top-1 -right-1 w-5 h-5 bg-alert-red rounded-full text-xs font-bold flex items-center justify-center">2</span>
+            </button>
+        </div>
+
+        <div class="bg-charcoal border border-border-gray rounded-xl p-3 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0">
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="User" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-bold text-white font-grotesk">Carlos Mendoza</p>
+                <p class="text-xs text-gray-400 font-inter">Administrador · Turno: Noche</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-gray-400"></i>
+        </div>
+    </header>
+
+    <section id="section-perfil" class="px-5 py-5">
+        <h2 class="text-xs font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-user text-electric-cyan"></i>
+            PERFIL
+        </h2>
+
+        <div class="space-y-2">
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-electric-cyan bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-id-card text-electric-cyan"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Información Personal</p>
+                        <p class="text-xs text-gray-400 font-inter">Nombre, email, teléfono</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button id="btn-cambiar-pin" class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-electric-cyan bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-lock text-electric-cyan"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Cambiar PIN</p>
+                        <p class="text-xs text-gray-400 font-inter">Actualizar código de acceso</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="section-caja" class="px-5 py-5 border-t border-border-gray">
+        <h2 class="text-xs font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-cash-register text-electric-cyan"></i>
+            CAJA
+        </h2>
+
+        <div class="space-y-2">
+            <button id="btn-cierre-caja" class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-success-green bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-calculator text-success-green"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Cierre de Caja</p>
+                        <p class="text-xs text-gray-400 font-inter">Cerrar turno y arqueo</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-success-green bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-receipt text-success-green"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Arqueo de Caja</p>
+                        <p class="text-xs text-gray-400 font-inter">Revisar movimientos del turno</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-success-green bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-file-invoice-dollar text-success-green"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Historial de Cierres</p>
+                        <p class="text-xs text-gray-400 font-inter">Ver cierres anteriores</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="section-usuarios" class="px-5 py-5 border-t border-border-gray">
+        <h2 class="text-xs font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-users text-electric-cyan"></i>
+            USUARIOS Y PERMISOS
+        </h2>
+
+        <div class="space-y-2">
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-neon-blue bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-user-gear text-neon-blue"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Gestionar Usuarios</p>
+                        <p class="text-xs text-gray-400 font-inter">Agregar, editar o eliminar</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-neon-blue bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-neon-blue"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Roles y Permisos</p>
+                        <p class="text-xs text-gray-400 font-inter">Configurar accesos</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="section-impresoras" class="px-5 py-5 border-t border-border-gray">
+        <h2 class="text-xs font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-print text-electric-cyan"></i>
+            IMPRESORAS
+        </h2>
+
+        <div class="space-y-2">
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-alert-orange bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-print text-alert-orange"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Configurar Impresoras</p>
+                        <p class="text-xs text-gray-400 font-inter">Cocina, bar, tickets</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-alert-orange bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-file-lines text-alert-orange"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Plantillas de Tickets</p>
+                        <p class="text-xs text-gray-400 font-inter">Personalizar formato</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="section-impuestos" class="px-5 py-5 border-t border-border-gray">
+        <h2 class="text-xs font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-percent text-electric-cyan"></i>
+            IMPUESTOS Y PROPINA
+        </h2>
+
+        <div class="space-y-2">
+            <button id="btn-config-igv" class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-success-green bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-percent text-success-green"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Configurar IGV</p>
+                        <p class="text-xs text-gray-400 font-inter">Actualmente: 18%</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button id="btn-propina" class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-success-green bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-hand-holding-dollar text-success-green"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Propina Sugerida</p>
+                        <p class="text-xs text-gray-400 font-inter">Configurar porcentajes</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="section-productos" class="px-5 py-5 border-t border-border-gray">
+        <h2 class="text-xs font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-utensils text-electric-cyan"></i>
+            PRODUCTOS Y CATEGORÍAS
+        </h2>
+
+        <div class="space-y-2">
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-neon-blue bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-burger text-neon-blue"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Gestionar Productos</p>
+                        <p class="text-xs text-gray-400 font-inter">Crear, editar, eliminar</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-neon-blue bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-layer-group text-neon-blue"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Gestionar Categorías</p>
+                        <p class="text-xs text-gray-400 font-inter">Organizar menú</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-neon-blue bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-sliders text-neon-blue"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Modificadores</p>
+                        <p class="text-xs text-gray-400 font-inter">Extras, complementos</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="section-idioma" class="px-5 py-5 border-t border-border-gray">
+        <h2 class="text-xs font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-language text-electric-cyan"></i>
+            IDIOMA
+        </h2>
+
+        <div class="space-y-2">
+            <button id="btn-idioma" class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-electric-cyan bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-globe text-electric-cyan"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Cambiar Idioma</p>
+                        <p class="text-xs text-gray-400 font-inter">Actual: Español</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="section-soporte" class="px-5 py-5 border-t border-border-gray">
+        <h2 class="text-xs font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-headset text-electric-cyan"></i>
+            SOPORTE
+        </h2>
+
+        <div class="space-y-2">
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-alert-orange bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-circle-question text-alert-orange"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Centro de Ayuda</p>
+                        <p class="text-xs text-gray-400 font-inter">Tutoriales y FAQ</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-alert-orange bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-message text-alert-orange"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Contactar Soporte</p>
+                        <p class="text-xs text-gray-400 font-inter">Chat o llamada</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button class="menu-item w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[64px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-alert-orange bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-info-circle text-alert-orange"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Acerca de</p>
+                        <p class="text-xs text-gray-400 font-inter">Versión 2.4.1</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="section-logout" class="px-5 py-5 border-t border-border-gray pb-8">
+        <button id="logout-btn" class="w-full bg-alert-red bg-opacity-10 border-2 border-alert-red rounded-xl p-4 flex items-center justify-center gap-3 min-h-[64px] hover:bg-alert-red hover:bg-opacity-20 transition-all">
+            <i class="fa-solid fa-right-from-bracket text-alert-red text-xl"></i>
+            <span class="text-base font-bold text-alert-red font-grotesk">Cerrar Sesión</span>
+        </button>
+    </section>
+
+</div>
+
+<!-- ========== MODALES ========== -->
+
+<!-- Modal: Cerrar Sesión -->
+<div id="modal-logout" class="modal-overlay fixed inset-0 bg-black/70 z-50 flex items-end justify-center">
+    <div class="modal-sheet w-full max-w-md bg-charcoal rounded-t-3xl p-6 pb-8">
+        <div class="w-10 h-1 bg-border-gray rounded-full mx-auto mb-6"></div>
+        <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-alert-red/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-right-from-bracket text-alert-red text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-bold font-grotesk text-white mb-2">Cerrar Sesión</h3>
+            <p class="text-sm text-gray-400 font-inter">¿Estás seguro que deseas salir? Tu turno actual quedará abierto.</p>
+        </div>
+        <div class="space-y-3">
+            <button id="confirm-logout" class="w-full bg-alert-red text-white font-bold font-grotesk py-4 rounded-xl min-h-[52px] hover:bg-red-600 transition-colors">
+                Sí, Cerrar Sesión
+            </button>
+            <button class="btn-close-modal w-full bg-border-gray text-gray-300 font-semibold font-grotesk py-4 rounded-xl min-h-[52px] hover:bg-gray-600 transition-colors">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Cierre de Caja -->
+<div id="modal-cierre-caja" class="modal-overlay fixed inset-0 bg-black/70 z-50 flex items-end justify-center">
+    <div class="modal-sheet w-full max-w-md bg-charcoal rounded-t-3xl p-6 pb-8 max-h-[85vh] overflow-y-auto hide-scrollbar">
+        <div class="w-10 h-1 bg-border-gray rounded-full mx-auto mb-6"></div>
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-success-green/20 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-calculator text-success-green"></i>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold font-grotesk text-white">Cierre de Caja</h3>
+                <p class="text-xs text-gray-400 font-inter">Turno Noche · 20 Mar 2026</p>
+            </div>
+        </div>
+
+        <!-- Resumen de ventas -->
+        <div class="bg-deep-black rounded-xl p-4 mb-4 space-y-3">
+            <h4 class="text-xs font-semibold text-gray-400 font-grotesk uppercase">Resumen de Ventas</h4>
+            <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-300 font-inter">Ventas totales</span>
+                <span class="text-sm font-bold text-white font-grotesk">S/. 4,280.00</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-300 font-inter">Órdenes completadas</span>
+                <span class="text-sm font-bold text-white font-grotesk">32</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-300 font-inter">Ticket promedio</span>
+                <span class="text-sm font-bold text-white font-grotesk">S/. 133.75</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-300 font-inter">Descuentos aplicados</span>
+                <span class="text-sm font-bold text-alert-red font-grotesk">- S/. 185.00</span>
+            </div>
+        </div>
+
+        <!-- Métodos de pago -->
+        <div class="bg-deep-black rounded-xl p-4 mb-4 space-y-3">
+            <h4 class="text-xs font-semibold text-gray-400 font-grotesk uppercase">Métodos de Pago</h4>
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-money-bill-wave text-success-green text-xs"></i>
+                    <span class="text-sm text-gray-300 font-inter">Efectivo</span>
+                </div>
+                <span class="text-sm font-bold text-white font-grotesk">S/. 2,150.00</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-credit-card text-neon-blue text-xs"></i>
+                    <span class="text-sm text-gray-300 font-inter">Tarjeta</span>
+                </div>
+                <span class="text-sm font-bold text-white font-grotesk">S/. 1,680.00</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-mobile-screen text-electric-cyan text-xs"></i>
+                    <span class="text-sm text-gray-300 font-inter">Yape/Plin</span>
+                </div>
+                <span class="text-sm font-bold text-white font-grotesk">S/. 450.00</span>
+            </div>
+        </div>
+
+        <!-- Arqueo -->
+        <div class="bg-deep-black rounded-xl p-4 mb-6">
+            <h4 class="text-xs font-semibold text-gray-400 font-grotesk uppercase mb-3">Arqueo de Efectivo</h4>
+            <label class="text-sm text-gray-300 font-inter block mb-2">Efectivo contado en caja</label>
+            <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-grotesk text-sm">S/.</span>
+                <input id="input-arqueo" type="number" value="2150" class="w-full bg-charcoal border border-border-gray rounded-xl py-3 pl-12 pr-4 text-white font-grotesk text-lg focus:border-electric-cyan focus:outline-none transition-colors">
+            </div>
+            <div id="arqueo-diff" class="mt-2 text-xs font-inter text-success-green">
+                <i class="fa-solid fa-circle-check mr-1"></i> Cuadra con el sistema
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <button id="confirm-cierre" class="w-full bg-success-green text-deep-black font-bold font-grotesk py-4 rounded-xl min-h-[52px] hover:bg-green-400 transition-colors">
+                <i class="fa-solid fa-check mr-2"></i>Confirmar Cierre
+            </button>
+            <button class="btn-close-modal w-full bg-border-gray text-gray-300 font-semibold font-grotesk py-4 rounded-xl min-h-[52px]">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Cambiar PIN -->
+<div id="modal-cambiar-pin" class="modal-overlay fixed inset-0 bg-black/70 z-50 flex items-end justify-center">
+    <div class="modal-sheet w-full max-w-md bg-charcoal rounded-t-3xl p-6 pb-8">
+        <div class="w-10 h-1 bg-border-gray rounded-full mx-auto mb-6"></div>
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-electric-cyan/20 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-lock text-electric-cyan"></i>
+            </div>
+            <h3 class="text-lg font-bold font-grotesk text-white">Cambiar PIN</h3>
+        </div>
+
+        <div class="space-y-4 mb-6">
+            <div>
+                <label class="text-sm text-gray-400 font-inter block mb-2">PIN actual</label>
+                <div class="flex gap-3 justify-center">
+                    <input type="password" maxlength="1" class="pin-input w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-input w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-input w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-input w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                </div>
+            </div>
+            <div>
+                <label class="text-sm text-gray-400 font-inter block mb-2">Nuevo PIN</label>
+                <div class="flex gap-3 justify-center">
+                    <input type="password" maxlength="1" class="pin-input-new w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-input-new w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-input-new w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-input-new w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                </div>
+            </div>
+            <div>
+                <label class="text-sm text-gray-400 font-inter block mb-2">Confirmar nuevo PIN</label>
+                <div class="flex gap-3 justify-center">
+                    <input type="password" maxlength="1" class="pin-input-confirm w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-input-confirm w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-input-confirm w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-input-confirm w-14 h-14 bg-deep-black border border-border-gray rounded-xl text-center text-2xl text-white font-grotesk focus:border-electric-cyan focus:outline-none transition-colors" inputmode="numeric">
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <button id="confirm-pin" class="w-full bg-electric-cyan text-deep-black font-bold font-grotesk py-4 rounded-xl min-h-[52px] hover:bg-cyan-300 transition-colors">
+                Guardar Nuevo PIN
+            </button>
+            <button class="btn-close-modal w-full bg-border-gray text-gray-300 font-semibold font-grotesk py-4 rounded-xl min-h-[52px]">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Configurar IGV -->
+<div id="modal-igv" class="modal-overlay fixed inset-0 bg-black/70 z-50 flex items-end justify-center">
+    <div class="modal-sheet w-full max-w-md bg-charcoal rounded-t-3xl p-6 pb-8">
+        <div class="w-10 h-1 bg-border-gray rounded-full mx-auto mb-6"></div>
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-success-green/20 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-percent text-success-green"></i>
+            </div>
+            <h3 class="text-lg font-bold font-grotesk text-white">Configurar IGV</h3>
+        </div>
+
+        <div class="bg-deep-black rounded-xl p-4 mb-4">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-sm text-gray-300 font-inter">IGV activo</span>
+                <div id="toggle-igv" class="w-12 h-7 bg-success-green rounded-full relative cursor-pointer transition-colors">
+                    <div class="absolute top-0.5 right-0.5 w-6 h-6 bg-white rounded-full shadow transition-all"></div>
+                </div>
+            </div>
+            <label class="text-sm text-gray-400 font-inter block mb-2">Porcentaje IGV</label>
+            <div class="relative">
+                <input id="input-igv" type="number" value="18" class="w-full bg-charcoal border border-border-gray rounded-xl py-3 px-4 pr-12 text-white font-grotesk text-lg focus:border-electric-cyan focus:outline-none transition-colors">
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-grotesk text-lg">%</span>
+            </div>
+            <p class="text-xs text-gray-500 font-inter mt-2">Tasa estándar SUNAT: 18%</p>
+        </div>
+
+        <div class="bg-deep-black rounded-xl p-4 mb-6">
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-300 font-inter">Mostrar precios con IGV incluido</span>
+                <div id="toggle-igv-incluido" class="w-12 h-7 bg-success-green rounded-full relative cursor-pointer transition-colors">
+                    <div class="absolute top-0.5 right-0.5 w-6 h-6 bg-white rounded-full shadow transition-all"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <button id="confirm-igv" class="w-full bg-success-green text-deep-black font-bold font-grotesk py-4 rounded-xl min-h-[52px] hover:bg-green-400 transition-colors">
+                <i class="fa-solid fa-check mr-2"></i>Guardar Cambios
+            </button>
+            <button class="btn-close-modal w-full bg-border-gray text-gray-300 font-semibold font-grotesk py-4 rounded-xl min-h-[52px]">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Propina Sugerida -->
+<div id="modal-propina" class="modal-overlay fixed inset-0 bg-black/70 z-50 flex items-end justify-center">
+    <div class="modal-sheet w-full max-w-md bg-charcoal rounded-t-3xl p-6 pb-8">
+        <div class="w-10 h-1 bg-border-gray rounded-full mx-auto mb-6"></div>
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-success-green/20 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-hand-holding-dollar text-success-green"></i>
+            </div>
+            <h3 class="text-lg font-bold font-grotesk text-white">Propina Sugerida</h3>
+        </div>
+
+        <div class="bg-deep-black rounded-xl p-4 mb-4">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-sm text-gray-300 font-inter">Sugerir propina en ticket</span>
+                <div id="toggle-propina" class="w-12 h-7 bg-success-green rounded-full relative cursor-pointer transition-colors">
+                    <div class="absolute top-0.5 right-0.5 w-6 h-6 bg-white rounded-full shadow transition-all"></div>
+                </div>
+            </div>
+            <label class="text-sm text-gray-400 font-inter block mb-3">Opciones de porcentaje</label>
+            <div class="grid grid-cols-3 gap-2">
+                <button class="propina-opt bg-electric-cyan/20 border border-electric-cyan text-electric-cyan font-bold font-grotesk py-3 rounded-xl text-sm" data-value="5">5%</button>
+                <button class="propina-opt bg-electric-cyan/20 border border-electric-cyan text-electric-cyan font-bold font-grotesk py-3 rounded-xl text-sm" data-value="10">10%</button>
+                <button class="propina-opt bg-border-gray border border-border-gray text-gray-400 font-bold font-grotesk py-3 rounded-xl text-sm" data-value="15">15%</button>
+            </div>
+            <p class="text-xs text-gray-500 font-inter mt-3">Las opciones seleccionadas aparecerán en el ticket impreso</p>
+        </div>
+
+        <div class="bg-deep-black rounded-xl p-4 mb-6">
+            <label class="text-sm text-gray-400 font-inter block mb-2">Propina por defecto</label>
+            <div class="relative">
+                <input id="input-propina-default" type="number" value="10" class="w-full bg-charcoal border border-border-gray rounded-xl py-3 px-4 pr-12 text-white font-grotesk text-lg focus:border-electric-cyan focus:outline-none transition-colors">
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-grotesk text-lg">%</span>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <button id="confirm-propina" class="w-full bg-success-green text-deep-black font-bold font-grotesk py-4 rounded-xl min-h-[52px] hover:bg-green-400 transition-colors">
+                <i class="fa-solid fa-check mr-2"></i>Guardar Cambios
+            </button>
+            <button class="btn-close-modal w-full bg-border-gray text-gray-300 font-semibold font-grotesk py-4 rounded-xl min-h-[52px]">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Cambiar Idioma -->
+<div id="modal-idioma" class="modal-overlay fixed inset-0 bg-black/70 z-50 flex items-end justify-center">
+    <div class="modal-sheet w-full max-w-md bg-charcoal rounded-t-3xl p-6 pb-8">
+        <div class="w-10 h-1 bg-border-gray rounded-full mx-auto mb-6"></div>
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-electric-cyan/20 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-globe text-electric-cyan"></i>
+            </div>
+            <h3 class="text-lg font-bold font-grotesk text-white">Cambiar Idioma</h3>
+        </div>
+
+        <div class="space-y-2 mb-6">
+            <button class="idioma-opt w-full bg-electric-cyan/10 border border-electric-cyan rounded-xl p-4 flex items-center justify-between min-h-[56px]" data-lang="es">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">🇵🇪</span>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Español</p>
+                        <p class="text-xs text-gray-400 font-inter">Idioma actual</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-circle-check text-electric-cyan"></i>
+            </button>
+            <button class="idioma-opt w-full bg-deep-black border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[56px]" data-lang="en">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">🇺🇸</span>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">English</p>
+                        <p class="text-xs text-gray-400 font-inter">Coming soon</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-circle text-border-gray"></i>
+            </button>
+            <button class="idioma-opt w-full bg-deep-black border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[56px]" data-lang="pt">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">🇧🇷</span>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Português</p>
+                        <p class="text-xs text-gray-400 font-inter">Coming soon</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-circle text-border-gray"></i>
+            </button>
+        </div>
+
+        <button class="btn-close-modal w-full bg-border-gray text-gray-300 font-semibold font-grotesk py-4 rounded-xl min-h-[52px]">
+            Cerrar
+        </button>
+    </div>
+</div>
+
+<!-- Modal: Notificaciones -->
+<div id="modal-notificaciones" class="modal-overlay fixed inset-0 bg-black/70 z-50 flex items-end justify-center">
+    <div class="modal-sheet w-full max-w-md bg-charcoal rounded-t-3xl p-6 pb-8 max-h-[80vh] overflow-y-auto hide-scrollbar">
+        <div class="w-10 h-1 bg-border-gray rounded-full mx-auto mb-6"></div>
+        <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-alert-red/20 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-bell text-alert-red"></i>
+                </div>
+                <h3 class="text-lg font-bold font-grotesk text-white">Notificaciones</h3>
+            </div>
+            <button id="btn-clear-notifs" class="text-xs text-electric-cyan font-inter">Marcar leídas</button>
+        </div>
+
+        <div class="space-y-3">
+            <div class="bg-deep-black border-l-2 border-alert-red rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-alert-red/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-triangle-exclamation text-alert-red text-xs"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-white font-grotesk">Stock bajo: Limón</p>
+                        <p class="text-xs text-gray-400 font-inter mt-1">Quedan 2.5 kg — mínimo configurado: 5 kg</p>
+                        <p class="text-xs text-gray-500 font-inter mt-2">Hace 15 min</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-deep-black border-l-2 border-alert-orange rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-alert-orange/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-chart-line text-alert-orange text-xs"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-white font-grotesk">Margen bajo en Ceviche</p>
+                        <p class="text-xs text-gray-400 font-inter mt-1">El margen cayó a 18% por subida de precio del pescado</p>
+                        <p class="text-xs text-gray-500 font-inter mt-2">Hace 1 hora</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-deep-black border-l-2 border-success-green rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-success-green/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-file-invoice text-success-green text-xs"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-white font-grotesk">Factura procesada</p>
+                        <p class="text-xs text-gray-400 font-inter mt-1">Compra Makro F001-92 ingresada correctamente (12 ítems)</p>
+                        <p class="text-xs text-gray-500 font-inter mt-2">Hace 3 horas</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-deep-black border-l-2 border-neon-blue rounded-xl p-4 opacity-60">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-neon-blue/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-robot text-neon-blue text-xs"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-white font-grotesk">Sugerencia IA</p>
+                        <p class="text-xs text-gray-400 font-inter mt-1">GastronomIA recomienda agregar Chicha Morada al menú del día</p>
+                        <p class="text-xs text-gray-500 font-inter mt-2">Ayer, 22:30</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-close-modal w-full bg-border-gray text-gray-300 font-semibold font-grotesk py-4 rounded-xl min-h-[52px] mt-6">
+            Cerrar
+        </button>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast-notification fixed bottom-24 left-4 right-4 z-[60] bg-success-green text-deep-black px-4 py-3 rounded-xl flex items-center gap-3 shadow-lg max-w-md mx-auto">
+    <i class="fa-solid fa-circle-check text-lg"></i>
+    <span id="toast-message" class="text-sm font-semibold font-grotesk">Acción completada</span>
+</div>
+
+<!-- ========== BOTTOM NAV ========== -->
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-40">
+    <div class="flex items-center justify-around h-20 px-3">
+        <a href="/home/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-house text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
+        </a>
+        <a href="/pos/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-utensils text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">POS</span>
+        </a>
+        <a href="/stock/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-box-open text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Stock</span>
+        </a>
+        <a href="/chat/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
+        </a>
+        <a href="/menu/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-bars text-electric-cyan text-xl"></i>
+            <span class="text-xs font-medium text-electric-cyan font-inter">Menú</span>
+        </a>
+    </div>
+</nav>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+window.addEventListener('load', function() {
+
+    // --- Modal utilities ---
+    function openModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    }
+
+    function closeAllModals() {
+        document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+        document.body.style.overflow = '';
+    }
+
+    // Close on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) closeAllModals();
+        });
+    });
+
+    // Close buttons
+    document.querySelectorAll('.btn-close-modal').forEach(btn => {
+        btn.addEventListener('click', closeAllModals);
+    });
+
+    // --- Toast ---
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-message');
+        toastMsg.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // --- Button → Modal mappings ---
+    document.getElementById('logout-btn').addEventListener('click', () => openModal('modal-logout'));
+    document.getElementById('btn-cierre-caja').addEventListener('click', () => openModal('modal-cierre-caja'));
+    document.getElementById('btn-cambiar-pin').addEventListener('click', () => openModal('modal-cambiar-pin'));
+    document.getElementById('btn-config-igv').addEventListener('click', () => openModal('modal-igv'));
+    document.getElementById('btn-propina').addEventListener('click', () => openModal('modal-propina'));
+    document.getElementById('btn-idioma').addEventListener('click', () => openModal('modal-idioma'));
+    document.getElementById('notification-btn').addEventListener('click', () => openModal('modal-notificaciones'));
+
+    // --- Confirm actions ---
+    document.getElementById('confirm-logout').addEventListener('click', function() {
+        closeAllModals();
+        showToast('Sesión cerrada correctamente');
+    });
+
+    document.getElementById('confirm-cierre').addEventListener('click', function() {
+        closeAllModals();
+        showToast('Cierre de caja registrado');
+    });
+
+    document.getElementById('confirm-pin').addEventListener('click', function() {
+        closeAllModals();
+        showToast('PIN actualizado correctamente');
+    });
+
+    document.getElementById('confirm-igv').addEventListener('click', function() {
+        closeAllModals();
+        showToast('Configuración de IGV guardada');
+    });
+
+    document.getElementById('confirm-propina').addEventListener('click', function() {
+        closeAllModals();
+        showToast('Propina sugerida actualizada');
+    });
+
+    // --- Arqueo calculation ---
+    const inputArqueo = document.getElementById('input-arqueo');
+    const arqueoDiff = document.getElementById('arqueo-diff');
+    const expectedCash = 2150;
+
+    inputArqueo.addEventListener('input', function() {
+        const val = parseFloat(this.value) || 0;
+        const diff = val - expectedCash;
+        if (diff === 0) {
+            arqueoDiff.className = 'mt-2 text-xs font-inter text-success-green';
+            arqueoDiff.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> Cuadra con el sistema';
+        } else if (diff > 0) {
+            arqueoDiff.className = 'mt-2 text-xs font-inter text-alert-orange';
+            arqueoDiff.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i> Sobrante: S/. ' + diff.toFixed(2);
+        } else {
+            arqueoDiff.className = 'mt-2 text-xs font-inter text-alert-red';
+            arqueoDiff.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i> Faltante: S/. ' + Math.abs(diff).toFixed(2);
+        }
+    });
+
+    // --- PIN auto-focus ---
+    function setupPinInputs(selector) {
+        const inputs = document.querySelectorAll(selector);
+        inputs.forEach((input, i) => {
+            input.addEventListener('input', function() {
+                if (this.value.length === 1 && i < inputs.length - 1) {
+                    inputs[i + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && this.value === '' && i > 0) {
+                    inputs[i - 1].focus();
+                }
+            });
+        });
+    }
+    setupPinInputs('.pin-input');
+    setupPinInputs('.pin-input-new');
+    setupPinInputs('.pin-input-confirm');
+
+    // --- Toggle switches ---
+    document.querySelectorAll('[id^="toggle-"]').forEach(toggle => {
+        toggle.addEventListener('click', function() {
+            const dot = this.querySelector('div');
+            const isOn = this.classList.contains('bg-success-green');
+            if (isOn) {
+                this.classList.remove('bg-success-green');
+                this.classList.add('bg-gray-600');
+                dot.style.transform = 'translateX(-20px)';
+            } else {
+                this.classList.remove('bg-gray-600');
+                this.classList.add('bg-success-green');
+                dot.style.transform = 'translateX(0)';
+            }
+        });
+    });
+
+    // --- Propina options toggle ---
+    document.querySelectorAll('.propina-opt').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const isActive = this.classList.contains('bg-electric-cyan/20');
+            if (isActive) {
+                this.classList.remove('bg-electric-cyan/20', 'border-electric-cyan', 'text-electric-cyan');
+                this.classList.add('bg-border-gray', 'border-border-gray', 'text-gray-400');
+            } else {
+                this.classList.remove('bg-border-gray', 'border-border-gray', 'text-gray-400');
+                this.classList.add('bg-electric-cyan/20', 'border-electric-cyan', 'text-electric-cyan');
+            }
+        });
+    });
+
+    // --- Idioma selection ---
+    document.querySelectorAll('.idioma-opt').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.idioma-opt').forEach(b => {
+                b.classList.remove('bg-electric-cyan/10', 'border-electric-cyan');
+                b.classList.add('bg-deep-black', 'border-border-gray');
+                b.querySelector('.fa-circle-check')?.classList.replace('fa-circle-check', 'fa-circle');
+                b.querySelector('.fa-circle')?.classList.replace('text-electric-cyan', 'text-border-gray');
+            });
+            this.classList.remove('bg-deep-black', 'border-border-gray');
+            this.classList.add('bg-electric-cyan/10', 'border-electric-cyan');
+            const icon = this.querySelector('i:last-child');
+            icon.classList.replace('fa-circle', 'fa-circle-check');
+            icon.classList.replace('text-border-gray', 'text-electric-cyan');
+        });
+    });
+
+    // --- Mark notifications read ---
+    document.getElementById('btn-clear-notifs').addEventListener('click', function() {
+        const badge = document.querySelector('#notification-btn span');
+        if (badge) badge.style.display = 'none';
+        document.querySelectorAll('#modal-notificaciones .bg-deep-black').forEach(n => n.style.opacity = '0.6');
+        this.textContent = 'Todas leídas';
+    });
+
+    // --- Menu item press feedback ---
+    document.querySelectorAll('.menu-item').forEach(item => {
+        item.addEventListener('click', function() {
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => { this.style.transform = 'scale(1)'; }, 150);
+        });
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head>
+<html lang="es"><head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,7 +24,9 @@
                         'border-gray': '#2A2A2A',
                         'electric-cyan': '#00F0FF',
                         'success-green': '#10B981',
-                        'alert-orange': '#F59E0B'
+                        'alert-orange': '#F59E0B',
+                        'neon-blue': '#3B82F6',
+                        'alert-red': '#EF4444'
                     }
                 }
             }
@@ -42,6 +44,26 @@
         }
         #fab-button {
             transition: transform 0.3s ease;
+        }
+        .modal-overlay {
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .modal-sheet {
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .modal-overlay.active .modal-sheet {
+            transform: translateY(0);
+        }
+        .toast-notification {
+            transform: translateY(100px); opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast-notification.show {
+            transform: translateY(0); opacity: 1;
         }
     </style>
 </head>
@@ -79,7 +101,7 @@
     <section id="action-grid" class="px-5 mt-2">
         <div class="grid grid-cols-2 gap-3">
             
-            <div id="card-planning" class="col-span-1 row-span-2 bg-charcoal border border-border-gray rounded-2xl p-5 flex flex-col justify-between">
+            <a href="/stock/shopping-list/index.html" id="card-planning" class="col-span-1 row-span-2 bg-charcoal border border-border-gray rounded-2xl p-5 flex flex-col justify-between hover:border-success-green transition-colors">
                 <div>
                     <div class="w-12 h-12 bg-success-green/10 rounded-xl flex items-center justify-center mb-4">
                         <i class="fa-solid fa-cart-shopping text-success-green text-2xl"></i>
@@ -93,9 +115,9 @@
                     <p class="text-sm text-gray-400 font-inter">Lista generada</p>
                     <p class="text-sm font-semibold text-white font-inter">(5 ítems)</p>
                 </div>
-            </div>
+            </a>
 
-            <div id="card-manual-entry" class="bg-charcoal border border-border-gray rounded-2xl p-5">
+            <div id="card-manual-entry" class="bg-charcoal border border-border-gray rounded-2xl p-5 cursor-pointer hover:border-electric-cyan transition-colors">
                 <div class="w-10 h-10 bg-electric-cyan/10 rounded-xl flex items-center justify-center mb-3">
                     <i class="fa-solid fa-plus text-electric-cyan text-xl"></i>
                 </div>
@@ -103,13 +125,13 @@
                 <p class="text-sm text-gray-400 font-inter">Rápido</p>
             </div>
 
-            <div id="card-invoices" class="bg-charcoal border border-border-gray rounded-2xl p-5">
+            <a href="/stock/invoices/index.html" id="card-invoices" class="bg-charcoal border border-border-gray rounded-2xl p-5 hover:border-alert-orange transition-colors">
                 <div class="w-10 h-10 bg-alert-orange/10 rounded-xl flex items-center justify-center mb-3">
                     <i class="fa-solid fa-file-invoice text-alert-orange text-xl"></i>
                 </div>
                 <h3 class="text-base font-bold font-grotesk text-white mb-1">Facturas</h3>
                 <p class="text-sm text-gray-400 font-inter">Historial</p>
-            </div>
+            </a>
 
         </div>
     </section>
@@ -121,38 +143,38 @@
         </div>
         <p class="text-sm text-gray-400 font-inter mb-4">Acción Requerida</p>
         
-        <div id="priority-item-1" class="bg-charcoal border-2 border-alert-orange/30 rounded-xl p-4 mb-3">
+        <div id="priority-item-1" class="bg-charcoal border-2 border-alert-orange/30 rounded-xl p-4 mb-3 cursor-pointer hover:border-alert-orange transition-colors" data-product="cafe-premium">
             <div class="flex items-center justify-between">
-                <div class="flex-1">
+                <a href="/stock/product/index.html" class="flex-1">
                     <h4 class="text-base font-semibold text-white font-inter mb-1">Café Premium</h4>
                     <p class="text-sm text-gray-400 font-inter">Quedan <span class="text-alert-orange font-semibold">8 un.</span></p>
                     <p class="text-xs text-gray-500 font-inter mt-1">(Consumo alto hoy)</p>
-                </div>
-                <button class="px-5 py-2.5 bg-electric-cyan rounded-lg text-sm font-bold text-deep-black font-inter min-w-[80px]">
+                </a>
+                <button class="btn-pedir px-5 py-2.5 bg-electric-cyan rounded-lg text-sm font-bold text-deep-black font-inter min-w-[80px] min-h-[44px]" data-name="Café Premium" data-qty="8" data-unit="un.">
                     Pedir
                 </button>
             </div>
         </div>
 
-        <div id="priority-item-2" class="bg-charcoal border-2 border-alert-orange/30 rounded-xl p-4 mb-3">
+        <div id="priority-item-2" class="bg-charcoal border-2 border-alert-orange/30 rounded-xl p-4 mb-3 cursor-pointer hover:border-alert-orange transition-colors" data-product="pan-hamburguesa">
             <div class="flex items-center justify-between">
-                <div class="flex-1">
+                <a href="/stock/product/index.html" class="flex-1">
                     <h4 class="text-base font-semibold text-white font-inter mb-1">Pan Hamburguesa</h4>
                     <p class="text-sm text-gray-400 font-inter">Quedan <span class="text-alert-orange font-semibold">12 un.</span></p>
-                </div>
-                <button class="px-5 py-2.5 bg-electric-cyan rounded-lg text-sm font-bold text-deep-black font-inter min-w-[80px]">
+                </a>
+                <button class="btn-pedir px-5 py-2.5 bg-electric-cyan rounded-lg text-sm font-bold text-deep-black font-inter min-w-[80px] min-h-[44px]" data-name="Pan Hamburguesa" data-qty="12" data-unit="un.">
                     Pedir
                 </button>
             </div>
         </div>
 
-        <div id="priority-item-3" class="bg-charcoal border border-border-gray rounded-xl p-4">
+        <div id="priority-item-3" class="bg-charcoal border border-border-gray rounded-xl p-4 cursor-pointer hover:border-alert-orange transition-colors" data-product="aceite-oliva">
             <div class="flex items-center justify-between">
-                <div class="flex-1">
+                <a href="/stock/product/index.html" class="flex-1">
                     <h4 class="text-base font-semibold text-white font-inter mb-1">Aceite de Oliva</h4>
                     <p class="text-sm text-gray-400 font-inter">Quedan <span class="text-alert-orange font-semibold">2 L</span></p>
-                </div>
-                <button class="px-5 py-2.5 bg-electric-cyan rounded-lg text-sm font-bold text-deep-black font-inter min-w-[80px]">
+                </a>
+                <button class="btn-pedir px-5 py-2.5 bg-electric-cyan rounded-lg text-sm font-bold text-deep-black font-inter min-w-[80px] min-h-[44px]" data-name="Aceite de Oliva" data-qty="2" data-unit="L">
                     Pedir
                 </button>
             </div>
@@ -162,33 +184,260 @@
 
 </div>
 
-<button id="fab-button" class="fixed bottom-24 right-5 z-50 w-16 h-16 bg-electric-cyan rounded-full flex items-center justify-center shadow-2xl">
-    <i class="fa-solid fa-wand-magic-sparkles text-deep-black text-2xl"></i>
-</button>
+<!-- Modal: Movimiento Rápido -->
+<div id="modal-movimiento" class="modal-overlay fixed inset-0 bg-black/70 z-50 flex items-end justify-center">
+    <div class="modal-sheet w-full max-w-md bg-charcoal rounded-t-3xl p-6 pb-8">
+        <div class="w-10 h-1 bg-border-gray rounded-full mx-auto mb-6"></div>
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-electric-cyan/20 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-plus text-electric-cyan"></i>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold font-grotesk text-white">Movimiento Rápido</h3>
+                <p id="mov-product-name" class="text-xs text-gray-400 font-inter">Ingreso manual de stock</p>
+            </div>
+        </div>
 
+        <div class="space-y-4 mb-6">
+            <div>
+                <label class="text-sm text-gray-400 font-inter block mb-2">Tipo de movimiento</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="mov-entrada" class="mov-type bg-success-green/10 border border-success-green text-success-green font-bold font-grotesk py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-up"></i> Entrada
+                    </button>
+                    <button id="mov-salida" class="mov-type bg-deep-black border border-border-gray text-gray-400 font-bold font-grotesk py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-down"></i> Salida
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-sm text-gray-400 font-inter block mb-2">Producto</label>
+                <input id="mov-input-product" type="text" placeholder="Buscar producto..." class="w-full bg-deep-black border border-border-gray rounded-xl py-3 px-4 text-white font-inter text-sm focus:border-electric-cyan focus:outline-none transition-colors placeholder-gray-600">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="text-sm text-gray-400 font-inter block mb-2">Cantidad</label>
+                    <input id="mov-input-qty" type="number" value="1" min="0" class="w-full bg-deep-black border border-border-gray rounded-xl py-3 px-4 text-white font-grotesk text-lg focus:border-electric-cyan focus:outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="text-sm text-gray-400 font-inter block mb-2">Unidad</label>
+                    <select id="mov-input-unit" class="w-full bg-deep-black border border-border-gray rounded-xl py-3 px-4 text-white font-inter text-sm focus:border-electric-cyan focus:outline-none appearance-none">
+                        <option>kg</option>
+                        <option>un.</option>
+                        <option>L</option>
+                        <option>g</option>
+                        <option>ml</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-sm text-gray-400 font-inter block mb-2">Motivo</label>
+                <select class="w-full bg-deep-black border border-border-gray rounded-xl py-3 px-4 text-white font-inter text-sm focus:border-electric-cyan focus:outline-none appearance-none">
+                    <option>Compra directa</option>
+                    <option>Devolución proveedor</option>
+                    <option>Ajuste de inventario</option>
+                    <option>Merma / vencimiento</option>
+                    <option>Consumo interno</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <button id="confirm-movimiento" class="w-full bg-electric-cyan text-deep-black font-bold font-grotesk py-4 rounded-xl min-h-[52px] hover:bg-cyan-300 transition-colors">
+                <i class="fa-solid fa-check mr-2"></i>Guardar Ajuste
+            </button>
+            <button class="btn-close-modal w-full bg-border-gray text-gray-300 font-semibold font-grotesk py-4 rounded-xl min-h-[52px]">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Agregar a Lista de Compra -->
+<div id="modal-pedir" class="modal-overlay fixed inset-0 bg-black/70 z-50 flex items-end justify-center">
+    <div class="modal-sheet w-full max-w-md bg-charcoal rounded-t-3xl p-6 pb-8">
+        <div class="w-10 h-1 bg-border-gray rounded-full mx-auto mb-6"></div>
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-success-green/20 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-cart-plus text-success-green"></i>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold font-grotesk text-white">Agregar al Pedido</h3>
+                <p id="pedir-product-name" class="text-xs text-gray-400 font-inter">Café Premium</p>
+            </div>
+        </div>
+
+        <div class="bg-deep-black rounded-xl p-4 mb-4">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-sm text-gray-400 font-inter">Stock actual</span>
+                <span id="pedir-stock-actual" class="text-sm font-bold text-alert-orange font-grotesk">8 un.</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400 font-inter">Consumo diario est.</span>
+                <span class="text-sm font-bold text-white font-grotesk">~15 un.</span>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="text-sm text-gray-400 font-inter block mb-2">Cantidad a pedir</label>
+            <div class="flex items-center gap-4 justify-center">
+                <button id="pedir-minus" class="w-12 h-12 bg-deep-black border border-border-gray rounded-xl flex items-center justify-center text-white text-xl min-w-[48px] min-h-[48px]">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+                <span id="pedir-qty" class="text-3xl font-bold font-grotesk text-white w-16 text-center">20</span>
+                <button id="pedir-plus" class="w-12 h-12 bg-deep-black border border-border-gray rounded-xl flex items-center justify-center text-white text-xl min-w-[48px] min-h-[48px]">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <label class="text-sm text-gray-400 font-inter block mb-2">Proveedor</label>
+            <select class="w-full bg-deep-black border border-border-gray rounded-xl py-3 px-4 text-white font-inter text-sm focus:border-electric-cyan focus:outline-none appearance-none">
+                <option>Makro (habitual)</option>
+                <option>Metro</option>
+                <option>Tottus</option>
+                <option>Mercado local</option>
+            </select>
+        </div>
+
+        <div class="space-y-3">
+            <button id="confirm-pedir" class="w-full bg-success-green text-deep-black font-bold font-grotesk py-4 rounded-xl min-h-[52px] hover:bg-green-400 transition-colors">
+                <i class="fa-solid fa-cart-plus mr-2"></i>Agregar a Lista de Compra
+            </button>
+            <button class="btn-close-modal w-full bg-border-gray text-gray-300 font-semibold font-grotesk py-4 rounded-xl min-h-[52px]">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast-notification fixed bottom-24 left-4 right-4 z-[60] bg-success-green text-deep-black px-4 py-3 rounded-xl flex items-center gap-3 shadow-lg max-w-md mx-auto">
+    <i class="fa-solid fa-circle-check text-lg"></i>
+    <span id="toast-message" class="text-sm font-semibold font-grotesk">Acción completada</span>
+</div>
+
+<!-- FAB: Magic Upload -->
+<a href="/stock/invoices/new/index.html" id="fab-button" class="fixed bottom-24 right-5 z-50 w-16 h-16 bg-electric-cyan rounded-full flex items-center justify-center shadow-2xl hover:bg-cyan-300 transition-colors">
+    <i class="fa-solid fa-wand-magic-sparkles text-deep-black text-2xl"></i>
+</a>
+
+<!-- Bottom Nav -->
 <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-30">
     <div class="flex items-center justify-around h-20 px-3">
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        <a href="/home/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-house text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/pos/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-utensils text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">POS</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/stock/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-box-open text-electric-cyan text-xl"></i>
             <span class="text-xs font-medium text-electric-cyan font-inter">Stock</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/chat/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/menu/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
-        </button>
+        </a>
     </div>
 </nav>
+
+<script>
+window.addEventListener('load', function() {
+    // --- Modal utilities ---
+    function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) { m.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeAllModals() {
+        document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+        document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.modal-overlay').forEach(o => {
+        o.addEventListener('click', function(e) { if (e.target === this) closeAllModals(); });
+    });
+    document.querySelectorAll('.btn-close-modal').forEach(b => b.addEventListener('click', closeAllModals));
+
+    function showToast(msg) {
+        document.getElementById('toast-message').textContent = msg;
+        document.getElementById('toast').classList.add('show');
+        setTimeout(() => document.getElementById('toast').classList.remove('show'), 3000);
+    }
+
+    // --- Card: Ingreso Manual → Movimiento Rápido modal ---
+    document.getElementById('card-manual-entry').addEventListener('click', function() {
+        document.getElementById('mov-product-name').textContent = 'Ingreso manual de stock';
+        document.getElementById('mov-input-product').value = '';
+        openModal('modal-movimiento');
+    });
+
+    // --- Movimiento type toggle ---
+    document.querySelectorAll('.mov-type').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.mov-type').forEach(b => {
+                b.classList.remove('bg-success-green/10', 'border-success-green', 'text-success-green', 'bg-alert-red/10', 'border-alert-red', 'text-alert-red');
+                b.classList.add('bg-deep-black', 'border-border-gray', 'text-gray-400');
+            });
+            if (this.id === 'mov-entrada') {
+                this.classList.remove('bg-deep-black', 'border-border-gray', 'text-gray-400');
+                this.classList.add('bg-success-green/10', 'border-success-green', 'text-success-green');
+            } else {
+                this.classList.remove('bg-deep-black', 'border-border-gray', 'text-gray-400');
+                this.classList.add('bg-alert-red/10', 'border-alert-red', 'text-alert-red');
+            }
+        });
+    });
+
+    document.getElementById('confirm-movimiento').addEventListener('click', function() {
+        closeAllModals();
+        showToast('Movimiento registrado correctamente');
+    });
+
+    // --- Pedir buttons ---
+    let pedirQty = 20;
+    document.querySelectorAll('.btn-pedir').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const name = this.dataset.name;
+            const qty = this.dataset.qty;
+            const unit = this.dataset.unit;
+            document.getElementById('pedir-product-name').textContent = name;
+            document.getElementById('pedir-stock-actual').textContent = qty + ' ' + unit;
+            pedirQty = 20;
+            document.getElementById('pedir-qty').textContent = pedirQty;
+            openModal('modal-pedir');
+        });
+    });
+
+    document.getElementById('pedir-minus').addEventListener('click', function() {
+        if (pedirQty > 1) { pedirQty--; document.getElementById('pedir-qty').textContent = pedirQty; }
+    });
+    document.getElementById('pedir-plus').addEventListener('click', function() {
+        pedirQty++; document.getElementById('pedir-qty').textContent = pedirQty;
+    });
+
+    document.getElementById('confirm-pedir').addEventListener('click', function() {
+        closeAllModals();
+        showToast('Agregado a la lista de compra');
+    });
+
+    // --- Search → product detail ---
+    document.querySelector('#header input').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            window.location.href = '/stock/product/index.html';
+        }
+    });
+});
+</script>
 
 </body></html>

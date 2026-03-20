@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Modifiers & Notes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'deep-black': '#0A0A0A',
+                        'charcoal': '#141414',
+                        'border-gray': '#2A2A2A',
+                        'electric-cyan': '#00F0FF',
+                        'success-green': '#10B981',
+                        'alert-orange': '#F59E0B',
+                        'neon-blue': '#3B82F6',
+                        'alert-red': '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-deep-black text-white">
+
+<div id="item-modifier-container" class="min-h-screen pb-44">
+    
+    <header id="header" class="px-5 pt-6 pb-4 border-b border-border-gray">
+        <div class="flex items-center justify-between mb-3">
+            <a href="/pos/mesa/index.html" class="w-10 h-10 flex items-center justify-center min-w-[44px] min-h-[44px]">
+                <i class="fa-solid fa-chevron-left text-white text-xl"></i>
+            </a>
+            <h1 class="text-xl font-bold font-grotesk text-white">Configurar Item</h1>
+            <div class="w-10"></div>
+        </div>
+    </header>
+
+    <section id="item-preview" class="px-5 py-5 border-b border-border-gray">
+        <div class="flex items-center gap-4">
+            <div class="w-20 h-20 bg-charcoal rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-fish text-electric-cyan text-3xl"></i>
+            </div>
+            <div class="flex-1">
+                <h2 class="text-lg font-bold font-grotesk text-white mb-1">Ceviche Clasico</h2>
+                <p class="text-sm text-gray-400 font-inter">Pescado fresco, limón, ají limo</p>
+                <p class="text-base font-bold text-electric-cyan font-grotesk mt-1">S/. 38.00</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="overflow-y-auto hide-scrollbar px-5 py-4 space-y-6">
+
+        <section id="size-options-section">
+            <h3 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-ruler-combined text-electric-cyan"></i>
+                Tamaño / Opciones
+            </h3>
+            <div class="space-y-2">
+                <button class="w-full bg-charcoal border-2 border-electric-cyan rounded-xl p-4 text-left min-h-[60px]">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-white font-inter">Personal</p>
+                            <p class="text-xs text-gray-400 font-inter">Porción estándar</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold text-white font-inter">+S/. 0.00</span>
+                            <div class="w-5 h-5 bg-electric-cyan rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-check text-deep-black text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </button>
+                <button class="w-full bg-charcoal border-2 border-border-gray rounded-xl p-4 text-left min-h-[60px]">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-white font-inter">Familiar</p>
+                            <p class="text-xs text-gray-400 font-inter">Para 2-3 personas</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold text-white font-inter">+S/. 15.00</span>
+                            <div class="w-5 h-5 border-2 border-border-gray rounded-full"></div>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <section id="extras-section">
+            <h3 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-plus-circle text-electric-cyan"></i>
+                Extras
+            </h3>
+            <div class="space-y-2">
+                <button class="w-full bg-charcoal border-2 border-border-gray rounded-xl p-4 text-left min-h-[60px]">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-white font-inter">Camote extra</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold text-white font-inter">+S/. 5.00</span>
+                            <div class="w-5 h-5 border-2 border-border-gray rounded-full"></div>
+                        </div>
+                    </div>
+                </button>
+                <button class="w-full bg-charcoal border-2 border-border-gray rounded-xl p-4 text-left min-h-[60px]">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-white font-inter">Choclo extra</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold text-white font-inter">+S/. 5.00</span>
+                            <div class="w-5 h-5 border-2 border-border-gray rounded-full"></div>
+                        </div>
+                    </div>
+                </button>
+                <button class="w-full bg-charcoal border-2 border-electric-cyan rounded-xl p-4 text-left min-h-[60px]">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-white font-inter">Leche de tigre</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold text-white font-inter">+S/. 8.00</span>
+                            <div class="w-5 h-5 bg-electric-cyan rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-check text-deep-black text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <section id="allergies-section">
+            <h3 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-alert-orange"></i>
+                Alergias / Restricciones
+            </h3>
+            <div class="space-y-2">
+                <button class="w-full bg-charcoal border-2 border-border-gray rounded-xl p-4 text-left min-h-[60px]">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-white font-inter">Sin ají</p>
+                        </div>
+                        <div class="w-5 h-5 border-2 border-border-gray rounded-full"></div>
+                    </div>
+                </button>
+                <button class="w-full bg-charcoal border-2 border-border-gray rounded-xl p-4 text-left min-h-[60px]">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-white font-inter">Sin cebolla</p>
+                        </div>
+                        <div class="w-5 h-5 border-2 border-border-gray rounded-full"></div>
+                    </div>
+                </button>
+                <button class="w-full bg-charcoal border-2 border-border-gray rounded-xl p-4 text-left min-h-[60px]">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-white font-inter">Sin cilantro</p>
+                        </div>
+                        <div class="w-5 h-5 border-2 border-border-gray rounded-full"></div>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <section id="cooking-point-section">
+            <h3 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-fire text-alert-orange"></i>
+                Punto de cocción
+            </h3>
+            <div class="space-y-2">
+                <button class="w-full bg-charcoal border-2 border-electric-cyan rounded-xl p-4 text-left min-h-[60px]">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-white font-inter">Clásico (fresco)</p>
+                        </div>
+                        <div class="w-5 h-5 bg-electric-cyan rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-check text-deep-black text-xs"></i>
+                        </div>
+                    </div>
+                </button>
+                <button class="w-full bg-charcoal border-2 border-border-gray rounded-xl p-4 text-left min-h-[60px]">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-white font-inter">Más cocido</p>
+                        </div>
+                        <div class="w-5 h-5 border-2 border-border-gray rounded-full"></div>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <section id="notes-section">
+            <h3 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-note-sticky text-electric-cyan"></i>
+                Notas especiales
+            </h3>
+            <textarea class="w-full bg-charcoal border-2 border-border-gray rounded-xl p-4 text-white font-inter text-sm resize-none min-h-[100px] focus:outline-none focus:border-electric-cyan" placeholder="Ej: Extra picante, sin sal, etc."></textarea>
+        </section>
+
+        <section id="quantity-section">
+            <h3 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-hashtag text-electric-cyan"></i>
+                Cantidad
+            </h3>
+            <div class="flex items-center justify-between bg-charcoal border-2 border-border-gray rounded-xl p-4">
+                <button class="w-12 h-12 flex items-center justify-center bg-deep-black rounded-lg min-w-[44px] min-h-[44px] border-2 border-border-gray">
+                    <i class="fa-solid fa-minus text-white text-lg"></i>
+                </button>
+                <span class="text-2xl font-bold text-white font-grotesk">1</span>
+                <button class="w-12 h-12 flex items-center justify-center bg-electric-cyan rounded-lg min-w-[44px] min-h-[44px]">
+                    <i class="fa-solid fa-plus text-deep-black text-lg"></i>
+                </button>
+            </div>
+        </section>
+
+        <div class="h-8"></div>
+
+    </div>
+
+</div>
+
+<div id="sticky-bottom-actions" class="fixed bottom-20 left-0 right-0 px-5 py-4 bg-deep-black border-t border-border-gray">
+    <div class="mb-3">
+        <div class="flex items-center justify-between mb-2">
+            <span class="text-sm text-gray-400 font-inter">Precio total:</span>
+            <span class="text-2xl font-bold text-white font-grotesk">S/. 46.00</span>
+        </div>
+        <p class="text-xs text-gray-500 font-inter">Base: S/. 38.00 + Extras: S/. 8.00</p>
+    </div>
+    <div class="flex items-center gap-3">
+        <a href="/pos/mesa/index.html" class="flex-1 bg-transparent border-2 border-border-gray text-white font-semibold text-sm py-3.5 rounded-xl font-inter min-h-[52px] flex items-center justify-center">
+            Cancelar
+        </a>
+        <a href="/pos/mesa/index.html" id="btn-agregar-item" class="flex-1 bg-electric-cyan text-deep-black font-bold text-sm py-3.5 rounded-xl font-inter min-h-[52px] flex items-center justify-center">
+            Agregar
+        </a>
+    </div>
+</div>
+
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-40">
+    <div class="flex items-center justify-around h-20 px-3">
+        <a href="/home/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-house text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
+        </a>
+        <a href="/pos/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-utensils text-electric-cyan text-xl"></i>
+            <span class="text-xs font-medium text-electric-cyan font-inter">POS</span>
+        </a>
+        <a href="/stock/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-box-open text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Stock</span>
+        </a>
+        <a href="/chat/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
+        </a>
+        <a href="/menu/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
+        </a>
+    </div>
+</nav>
+
+<script>
+window.addEventListener('load', function() {
+    let currentPrice = 38.00;
+    let extrasPrice = 0.00;
+    let quantity = 1;
+
+    const backButton = document.querySelector('#header button');
+    backButton.addEventListener('click', function() {
+        this.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1)';
+        }, 150);
+    });
+
+    const sizeButtons = document.querySelectorAll('#size-options-section button');
+    sizeButtons.forEach((btn, index) => {
+        btn.addEventListener('click', function() {
+            sizeButtons.forEach(b => {
+                b.classList.remove('border-electric-cyan');
+                b.classList.add('border-border-gray');
+                const checkmark = b.querySelector('.bg-electric-cyan');
+                if (checkmark) {
+                    checkmark.classList.remove('bg-electric-cyan');
+                    checkmark.classList.add('border-2', 'border-border-gray');
+                    checkmark.innerHTML = '';
+                }
+            });
+            this.classList.remove('border-border-gray');
+            this.classList.add('border-electric-cyan');
+            const checkmark = this.querySelector('.rounded-full');
+            checkmark.classList.remove('border-2', 'border-border-gray');
+            checkmark.classList.add('bg-electric-cyan');
+            checkmark.innerHTML = '<i class="fa-solid fa-check text-deep-black text-xs"></i>';
+            
+            if (index === 1) {
+                currentPrice = 38.00 + 15.00;
+            } else {
+                currentPrice = 38.00;
+            }
+            updateTotalPrice();
+        });
+    });
+
+    const extraButtons = document.querySelectorAll('#extras-section button');
+    extraButtons.forEach((btn, index) => {
+        const prices = [5.00, 5.00, 8.00];
+        btn.addEventListener('click', function() {
+            const checkmark = this.querySelector('.rounded-full');
+            const isSelected = checkmark.classList.contains('bg-electric-cyan');
+            
+            if (isSelected) {
+                this.classList.remove('border-electric-cyan');
+                this.classList.add('border-border-gray');
+                checkmark.classList.remove('bg-electric-cyan');
+                checkmark.classList.add('border-2', 'border-border-gray');
+                checkmark.innerHTML = '';
+                extrasPrice -= prices[index];
+            } else {
+                this.classList.remove('border-border-gray');
+                this.classList.add('border-electric-cyan');
+                checkmark.classList.remove('border-2', 'border-border-gray');
+                checkmark.classList.add('bg-electric-cyan');
+                checkmark.innerHTML = '<i class="fa-solid fa-check text-deep-black text-xs"></i>';
+                extrasPrice += prices[index];
+            }
+            updateTotalPrice();
+        });
+    });
+
+    const allergyButtons = document.querySelectorAll('#allergies-section button');
+    allergyButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const checkmark = this.querySelector('.rounded-full');
+            const isSelected = checkmark.classList.contains('bg-electric-cyan');
+            
+            if (isSelected) {
+                this.classList.remove('border-electric-cyan');
+                this.classList.add('border-border-gray');
+                checkmark.classList.remove('bg-electric-cyan');
+                checkmark.classList.add('border-2', 'border-border-gray');
+                checkmark.innerHTML = '';
+            } else {
+                this.classList.remove('border-border-gray');
+                this.classList.add('border-electric-cyan');
+                checkmark.classList.remove('border-2', 'border-border-gray');
+                checkmark.classList.add('bg-electric-cyan');
+                checkmark.innerHTML = '<i class="fa-solid fa-check text-deep-black text-xs"></i>';
+            }
+        });
+    });
+
+    const cookingButtons = document.querySelectorAll('#cooking-point-section button');
+    cookingButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            cookingButtons.forEach(b => {
+                b.classList.remove('border-electric-cyan');
+                b.classList.add('border-border-gray');
+                const checkmark = b.querySelector('.bg-electric-cyan');
+                if (checkmark) {
+                    checkmark.classList.remove('bg-electric-cyan');
+                    checkmark.classList.add('border-2', 'border-border-gray');
+                    checkmark.innerHTML = '';
+                }
+            });
+            this.classList.remove('border-border-gray');
+            this.classList.add('border-electric-cyan');
+            const checkmark = this.querySelector('.rounded-full');
+            checkmark.classList.remove('border-2', 'border-border-gray');
+            checkmark.classList.add('bg-electric-cyan');
+            checkmark.innerHTML = '<i class="fa-solid fa-check text-deep-black text-xs"></i>';
+        });
+    });
+
+    const minusButton = document.querySelector('#quantity-section button:first-child');
+    const plusButton = document.querySelector('#quantity-section button:last-child');
+    const quantityDisplay = document.querySelector('#quantity-section span');
+
+    minusButton.addEventListener('click', function() {
+        if (quantity > 1) {
+            quantity--;
+            quantityDisplay.textContent = quantity;
+            updateTotalPrice();
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        }
+    });
+
+    plusButton.addEventListener('click', function() {
+        quantity++;
+        quantityDisplay.textContent = quantity;
+        updateTotalPrice();
+        this.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1)';
+        }, 150);
+    });
+
+    function updateTotalPrice() {
+        const total = (currentPrice + extrasPrice) * quantity;
+        const totalDisplay = document.querySelector('#sticky-bottom-actions .text-2xl');
+        const detailsDisplay = document.querySelector('#sticky-bottom-actions .text-xs');
+        totalDisplay.textContent = 'S/. ' + total.toFixed(2);
+        detailsDisplay.textContent = 'Base: S/. ' + currentPrice.toFixed(2) + ' + Extras: S/. ' + (extrasPrice * quantity).toFixed(2);
+    }
+
+    const cancelButton = document.querySelector('#sticky-bottom-actions button:first-child');
+    const addButton = document.querySelector('#sticky-bottom-actions button:last-child');
+
+    cancelButton.addEventListener('click', function() {
+        this.style.transform = 'scale(0.97)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1)';
+        }, 150);
+    });
+
+    addButton.addEventListener('click', function() {
+        this.style.transform = 'scale(0.97)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1)';
+        }, 150);
+    });
+
+    const navButtons = document.querySelectorAll('#bottom-nav button');
+    navButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            navButtons.forEach(b => {
+                b.querySelector('i').classList.remove('text-electric-cyan');
+                b.querySelector('i').classList.add('text-gray-400');
+                b.querySelector('span').classList.remove('text-electric-cyan');
+                b.querySelector('span').classList.add('text-gray-400');
+            });
+            this.querySelector('i').classList.remove('text-gray-400');
+            this.querySelector('i').classList.add('text-electric-cyan');
+            this.querySelector('span').classList.remove('text-gray-400');
+            this.querySelector('span').classList.add('text-electric-cyan');
+        });
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <meta charset="UTF-8">
@@ -277,15 +277,15 @@
 
     <footer id="footer-actions" class="px-5 pb-8 pt-4">
         
-        <button id="dashboard-btn" class="w-full bg-transparent border-2 border-electric-cyan rounded-xl py-4 px-5 flex items-center justify-center gap-3 active:bg-electric-cyan/10 transition-colors mb-3">
+        <a href="/stock/index.html" id="dashboard-btn" class="w-full bg-transparent border-2 border-electric-cyan rounded-xl py-4 px-5 flex items-center justify-center gap-3 active:bg-electric-cyan/10 transition-colors mb-3">
             <i class="fa-solid fa-grid-2 text-electric-cyan text-lg"></i>
             <span class="text-base font-bold text-electric-cyan font-grotesk">Ir al Dashboard</span>
-        </button>
+        </a>
 
-        <button id="new-invoice-btn" class="w-full flex items-center justify-center gap-2 py-3">
+        <a href="/stock/invoices/new/index.html" id="new-invoice-btn" class="w-full flex items-center justify-center gap-2 py-3">
             <i class="fa-solid fa-plus text-gray-500 text-sm"></i>
             <span class="text-sm font-semibold text-gray-400 font-inter">Ingresar Otra Factura</span>
-        </button>
+        </a>
 
         <div class="mt-6 pt-6 border-t border-border-gray text-center">
             <p class="text-xs text-gray-600 font-inter">
@@ -300,11 +300,11 @@
 <script>
 window.addEventListener('load', function() {
     document.getElementById('dashboard-btn').addEventListener('click', function() {
-        window.location.href = '/dashboard';
+        window.location.href = '/stock/index.html';
     });
 
     document.getElementById('new-invoice-btn').addEventListener('click', function() {
-        window.location.href = '/nueva-factura';
+        window.location.href = '/stock/invoices/new/index.html';
     });
 });
 </script>

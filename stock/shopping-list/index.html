@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <meta charset="UTF-8">
@@ -44,9 +44,9 @@
     <header id="header" class="sticky top-0 z-40 bg-deep-black border-b border-border-gray">
         <div class="px-5 pt-5 pb-4">
             <div class="flex items-center justify-between mb-4">
-                <button class="w-11 h-11 flex items-center justify-center">
+                <a href="/stock/index.html" class="w-11 h-11 flex items-center justify-center">
                     <i class="fa-solid fa-chevron-left text-white text-xl"></i>
-                </button>
+                </a>
                 <h1 class="text-lg font-bold font-grotesk text-white">Planificar Compra</h1>
                 <div class="w-11"></div>
             </div>
@@ -198,28 +198,13 @@
     </button>
 </div>
 
-<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-30">
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-40">
     <div class="flex items-center justify-around h-20 px-3">
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
-            <i class="fa-solid fa-house text-gray-400 text-xl"></i>
-            <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
-            <i class="fa-solid fa-utensils text-gray-400 text-xl"></i>
-            <span class="text-xs font-medium text-gray-400 font-inter">POS</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
-            <i class="fa-solid fa-box-open text-electric-cyan text-xl"></i>
-            <span class="text-xs font-medium text-electric-cyan font-inter">Stock</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
-            <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
-            <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
-            <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
-            <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
-        </button>
+        <a href="/home/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]"><i class="fa-solid fa-house text-gray-400 text-xl"></i><span class="text-xs font-medium text-gray-400 font-inter">Home</span></a>
+        <a href="/pos/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]"><i class="fa-solid fa-utensils text-gray-400 text-xl"></i><span class="text-xs font-medium text-gray-400 font-inter">POS</span></a>
+        <a href="/stock/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]"><i class="fa-solid fa-box-open text-electric-cyan text-xl"></i><span class="text-xs font-medium text-electric-cyan font-inter">Stock</span></a>
+        <a href="/chat/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]"><i class="fa-solid fa-robot text-gray-400 text-xl"></i><span class="text-xs font-medium text-gray-400 font-inter">Chat</span></a>
+        <a href="/menu/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]"><i class="fa-solid fa-bars text-gray-400 text-xl"></i><span class="text-xs font-medium text-gray-400 font-inter">Menú</span></a>
     </div>
 </nav>
 

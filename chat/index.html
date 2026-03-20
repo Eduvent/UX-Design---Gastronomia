@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Chat Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'deep-black': '#0A0A0A',
+                        'charcoal': '#141414',
+                        'border-gray': '#2A2A2A',
+                        'electric-cyan': '#00F0FF',
+                        'success-green': '#10B981',
+                        'alert-orange': '#F59E0B',
+                        'neon-blue': '#3B82F6',
+                        'alert-red': '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        .animate-pulse-slow {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-deep-black text-white">
+
+<div id="ia-chat-container" class="min-h-screen pb-44">
+    
+    <header id="header" class="px-5 pt-6 pb-4 border-b border-border-gray sticky top-0 bg-deep-black z-40">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-electric-cyan bg-opacity-20 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-robot text-electric-cyan text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold font-grotesk text-white">Asistente IA</h1>
+                    <p class="text-xs text-gray-400 font-inter">Operaciones inteligentes</p>
+                </div>
+            </div>
+            <button id="notification-btn" class="w-10 h-10 bg-charcoal border border-border-gray rounded-xl flex items-center justify-center relative min-h-[44px] min-w-[44px]">
+                <i class="fa-solid fa-bell text-gray-400"></i>
+                <span class="absolute -top-1 -right-1 w-5 h-5 bg-alert-red rounded-full text-xs font-bold flex items-center justify-center">2</span>
+            </button>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar">
+            <button class="quick-prompt-btn px-4 py-2 bg-electric-cyan bg-opacity-10 border border-electric-cyan text-electric-cyan rounded-lg font-semibold text-xs font-grotesk whitespace-nowrap min-h-[44px] flex items-center gap-2">
+                <i class="fa-solid fa-arrow-trend-up text-sm"></i>
+                Sugerir upsell
+            </button>
+            <button class="quick-prompt-btn px-4 py-2 bg-charcoal border border-border-gray text-white rounded-lg font-semibold text-xs font-grotesk whitespace-nowrap min-h-[44px] flex items-center gap-2">
+                <i class="fa-solid fa-cake-candles text-sm"></i>
+                Detectar mesas listas
+            </button>
+            <button class="quick-prompt-btn px-4 py-2 bg-charcoal border border-border-gray text-white rounded-lg font-semibold text-xs font-grotesk whitespace-nowrap min-h-[44px] flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-sm"></i>
+                Predecir quiebres
+            </button>
+        </div>
+    </header>
+
+    <section id="chat-thread" class="px-5 py-5 space-y-4 pb-6">
+        
+        <div class="flex items-start gap-3 animate-slide-up">
+            <div class="w-8 h-8 bg-electric-cyan bg-opacity-20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-robot text-electric-cyan text-sm"></i>
+            </div>
+            <div class="flex-1">
+                <div class="bg-charcoal border border-border-gray rounded-xl rounded-tl-none p-4">
+                    <p class="text-sm text-white font-inter leading-relaxed">¡Hola! Soy tu asistente de operaciones. Puedo ayudarte a optimizar ventas, detectar oportunidades y prevenir problemas de stock. ¿En qué te ayudo hoy?</p>
+                </div>
+                <p class="text-xs text-gray-400 font-inter mt-1 ml-1">Hace 2 min</p>
+            </div>
+        </div>
+
+        <div class="flex items-start gap-3 justify-end animate-slide-up">
+            <div class="flex-1 flex justify-end">
+                <div class="bg-electric-cyan bg-opacity-10 border border-electric-cyan rounded-xl rounded-tr-none p-4 max-w-[85%]">
+                    <p class="text-sm text-white font-inter leading-relaxed">¿Qué mesas están listas para sugerir postre?</p>
+                </div>
+            </div>
+            <div class="w-8 h-8 bg-neon-blue bg-opacity-20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-user text-neon-blue text-sm"></i>
+            </div>
+        </div>
+
+        <div class="flex items-start gap-3 animate-slide-up">
+            <div class="w-8 h-8 bg-electric-cyan bg-opacity-20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-robot text-electric-cyan text-sm"></i>
+            </div>
+            <div class="flex-1">
+                <div class="bg-charcoal border border-border-gray rounded-xl rounded-tl-none p-4">
+                    <p class="text-sm text-white font-inter leading-relaxed mb-3">Detecté 3 mesas que terminaron plato principal hace más de 5 min:</p>
+                    
+                    <div class="space-y-2">
+                        <div class="bg-deep-black border border-border-gray rounded-lg p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-bold text-white font-grotesk">Mesa 04</span>
+                                <span class="text-xs text-gray-400 font-inter">8 min desde plato</span>
+                            </div>
+                            <p class="text-xs text-gray-300 font-inter mb-2">2 personas · S/. 145 consumido</p>
+                            <button class="w-full bg-electric-cyan bg-opacity-10 border border-electric-cyan text-electric-cyan font-semibold text-xs py-2 rounded-lg font-grotesk min-h-[44px] flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-arrow-right"></i>
+                                Ver mesa en POS
+                            </button>
+                        </div>
+
+                        <div class="bg-deep-black border border-border-gray rounded-lg p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-bold text-white font-grotesk">Mesa 07</span>
+                                <span class="text-xs text-gray-400 font-inter">6 min desde plato</span>
+                            </div>
+                            <p class="text-xs text-gray-300 font-inter mb-2">4 personas · S/. 280 consumido</p>
+                            <button class="w-full bg-electric-cyan bg-opacity-10 border border-electric-cyan text-electric-cyan font-semibold text-xs py-2 rounded-lg font-grotesk min-h-[44px] flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-arrow-right"></i>
+                                Ver mesa en POS
+                            </button>
+                        </div>
+
+                        <div class="bg-deep-black border border-border-gray rounded-lg p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-bold text-white font-grotesk">Mesa 12</span>
+                                <span class="text-xs text-gray-400 font-inter">5 min desde plato</span>
+                            </div>
+                            <p class="text-xs text-gray-300 font-inter mb-2">3 personas · S/. 195 consumido</p>
+                            <button class="w-full bg-electric-cyan bg-opacity-10 border border-electric-cyan text-electric-cyan font-semibold text-xs py-2 rounded-lg font-grotesk min-h-[44px] flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-arrow-right"></i>
+                                Ver mesa en POS
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-border-gray">
+                        <p class="text-xs text-gray-400 font-inter mb-2">💡 Postres recomendados para upsell:</p>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-1 bg-success-green bg-opacity-10 border border-success-green text-success-green rounded-lg text-xs font-semibold font-grotesk">Suspiro Limeño (67%)</span>
+                            <span class="px-2 py-1 bg-success-green bg-opacity-10 border border-success-green text-success-green rounded-lg text-xs font-semibold font-grotesk">Tres Leches (54%)</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-400 font-inter mt-1 ml-1">Ahora</p>
+            </div>
+        </div>
+
+        <div class="flex items-start gap-3 justify-end animate-slide-up">
+            <div class="flex-1 flex justify-end">
+                <div class="bg-electric-cyan bg-opacity-10 border border-electric-cyan rounded-xl rounded-tr-none p-4 max-w-[85%]">
+                    <p class="text-sm text-white font-inter leading-relaxed">Perfecto, gracias</p>
+                </div>
+            </div>
+            <div class="w-8 h-8 bg-neon-blue bg-opacity-20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-user text-neon-blue text-sm"></i>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="suggested-actions" class="px-5 py-4 border-t border-border-gray">
+        <h2 class="text-xs font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-lightbulb text-electric-cyan"></i>
+            Acciones sugeridas
+        </h2>
+
+        <div class="space-y-2">
+            <button class="w-full bg-charcoal border border-border-gray rounded-xl p-3 flex items-center justify-between min-h-[60px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-alert-orange bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-box text-alert-orange"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Revisar stock de Lomo Fino</p>
+                        <p class="text-xs text-gray-400 font-inter">Nivel crítico detectado</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button class="w-full bg-charcoal border border-border-gray rounded-xl p-3 flex items-center justify-between min-h-[60px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-success-green bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-chart-line text-success-green"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Ver análisis de ventas del día</p>
+                        <p class="text-xs text-gray-400 font-inter">Tendencias y oportunidades</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+
+            <button class="w-full bg-charcoal border border-border-gray rounded-xl p-3 flex items-center justify-between min-h-[60px] hover:border-electric-cyan transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-neon-blue bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-utensils text-neon-blue"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-semibold text-white font-grotesk">Optimizar rotación de mesas</p>
+                        <p class="text-xs text-gray-400 font-inter">Sugerencias de eficiencia</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400"></i>
+            </button>
+        </div>
+    </section>
+
+</div>
+
+<div id="sticky-chat-input" class="fixed bottom-20 left-0 right-0 px-5 py-4 bg-deep-black border-t border-border-gray">
+    <div class="flex items-center gap-2">
+        <div class="flex-1 relative">
+            <input 
+                type="text" 
+                id="chat-input" 
+                placeholder="Escribe tu pregunta..." 
+                class="w-full bg-charcoal border border-border-gray rounded-xl py-3 pl-4 pr-12 text-white placeholder-gray-400 font-inter text-sm focus:outline-none focus:border-electric-cyan min-h-[48px]"
+            >
+            <button id="attach-btn" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-electric-cyan transition-colors">
+                <i class="fa-solid fa-paperclip"></i>
+            </button>
+        </div>
+        <button id="send-btn" class="w-12 h-12 bg-electric-cyan rounded-xl flex items-center justify-center min-h-[48px] min-w-[48px]">
+            <i class="fa-solid fa-paper-plane text-deep-black text-lg"></i>
+        </button>
+    </div>
+</div>
+
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray">
+    <div class="flex items-center justify-around h-20 px-3">
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-house text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-utensils text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">POS</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-box-open text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Stock</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-robot text-electric-cyan text-xl"></i>
+            <span class="text-xs font-medium text-electric-cyan font-inter">Chat</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
+        </button>
+    </div>
+</nav>
+
+<script>
+window.addEventListener('load', function() {
+    const quickPromptBtns = document.querySelectorAll('.quick-prompt-btn');
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-btn');
+    const attachBtn = document.getElementById('attach-btn');
+    const notificationBtn = document.getElementById('notification-btn');
+    const chatThread = document.getElementById('chat-thread');
+
+    quickPromptBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            quickPromptBtns.forEach(b => {
+                b.classList.remove('bg-electric-cyan', 'bg-opacity-10', 'border-electric-cyan', 'text-electric-cyan');
+                b.classList.add('bg-charcoal', 'border-border-gray', 'text-white');
+            });
+            this.classList.add('bg-electric-cyan', 'bg-opacity-10', 'border-electric-cyan', 'text-electric-cyan');
+            this.classList.remove('bg-charcoal', 'border-border-gray', 'text-white');
+            
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+    });
+
+    chatInput.addEventListener('focus', function() {
+        this.parentElement.classList.add('ring-2', 'ring-electric-cyan');
+    });
+
+    chatInput.addEventListener('blur', function() {
+        this.parentElement.classList.remove('ring-2', 'ring-electric-cyan');
+    });
+
+    sendBtn.addEventListener('click', function() {
+        if (chatInput.value.trim() !== '') {
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+            chatInput.value = '';
+        }
+    });
+
+    attachBtn.addEventListener('click', function() {
+        this.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1)';
+        }, 150);
+    });
+
+    notificationBtn.addEventListener('click', function() {
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1)';
+        }, 150);
+    });
+
+    const navButtons = document.querySelectorAll('#bottom-nav button');
+    navButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            navButtons.forEach(b => {
+                b.querySelector('i').classList.remove('text-electric-cyan');
+                b.querySelector('i').classList.add('text-gray-400');
+                b.querySelector('span').classList.remove('text-electric-cyan');
+                b.querySelector('span').classList.add('text-gray-400');
+            });
+            this.querySelector('i').classList.remove('text-gray-400');
+            this.querySelector('i').classList.add('text-electric-cyan');
+            this.querySelector('span').classList.remove('text-gray-400');
+            this.querySelector('span').classList.add('text-electric-cyan');
+        });
+    });
+
+    const actionBtns = document.querySelectorAll('#suggested-actions button');
+    actionBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+    });
+
+    const deepLinkBtns = document.querySelectorAll('#chat-thread button');
+    deepLinkBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            this.style.transform = 'scale(0.97)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+    });
+
+    chatInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter' && this.value.trim() !== '') {
+            sendBtn.click();
+        }
+    });
+});
+</script>
+
+</body>
+</html>

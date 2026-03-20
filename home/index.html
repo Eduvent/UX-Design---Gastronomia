@@ -1,4 +1,6 @@
-<!DOCTYPE html><html><head>
+<!DOCTYPE html>
+<html lang="es">
+<head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,7 +25,8 @@
                         'border-gray': '#2A2A2A',
                         'electric-cyan': '#00F0FF',
                         'success-green': '#10B981',
-                        'alert-orange': '#F59E0B'
+                        'alert-orange': '#F59E0B',
+                        'alert-red': '#EF4444'
                     }
                 }
             }
@@ -46,12 +49,29 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+        }
+        .modal-sheet {
+            transition: transform 0.3s ease;
+        }
+        .alert-dismiss {
+            transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.4s ease;
+            overflow: hidden;
+        }
+        .alert-dismiss.dismissed {
+            opacity: 0;
+            transform: translateX(60px);
+            max-height: 0;
+            margin-bottom: 0;
+            padding: 0;
+        }
     </style>
 </head>
 <body class="bg-deep-black text-white">
 
-<div id="dashboard-container" class="min-h-screen pb-20">
-    
+<div id="dashboard-container" class="min-h-screen pb-24">
+
     <header id="header" class="px-5 pt-6 pb-4">
         <div class="flex items-start justify-between">
             <div>
@@ -67,7 +87,7 @@
 
     <section id="kpi-carousel" class="mt-6 px-5">
         <div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2">
-            
+
             <div id="kpi-card-1" class="min-w-[280px] bg-charcoal border border-border-gray rounded-2xl p-5">
                 <div class="flex items-start justify-between mb-3">
                     <div>
@@ -142,10 +162,10 @@
             <span class="text-xl">🤖</span>
         </div>
 
-        <div id="alert-card-cost" class="bg-charcoal border border-border-gray rounded-2xl p-5 mb-4">
+        <div id="alert-card-cost" class="bg-charcoal border border-border-gray rounded-2xl p-5 mb-4 alert-dismiss">
             <div class="flex items-start gap-4 mb-4">
-                <div class="w-12 h-12 bg-red-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <i class="fa-solid fa-chart-line-down text-red-500 text-xl"></i>
+                <div class="w-12 h-12 bg-alert-red/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-chart-line-down text-alert-red text-xl"></i>
                 </div>
                 <div class="flex-1">
                     <h3 class="text-base font-bold font-grotesk text-white mb-2">Margen en Riesgo: Limón Sutil</h3>
@@ -153,16 +173,16 @@
                 </div>
             </div>
             <div class="flex gap-3">
-                <button class="flex-1 bg-electric-cyan text-deep-black font-semibold text-sm py-3 px-4 rounded-xl font-inter">
+                <button id="btn-ajustar-precio" class="flex-1 bg-electric-cyan text-deep-black font-semibold text-sm py-3 px-4 rounded-xl font-inter min-h-[44px]">
                     Ajustar Precio
                 </button>
-                <button class="flex-1 bg-transparent border border-border-gray text-white font-semibold text-sm py-3 px-4 rounded-xl font-inter">
+                <button class="btn-ignorar flex-1 bg-transparent border border-border-gray text-white font-semibold text-sm py-3 px-4 rounded-xl font-inter min-h-[44px]">
                     Ignorar
                 </button>
             </div>
         </div>
 
-        <div id="alert-card-inventory" class="bg-charcoal border border-border-gray rounded-2xl p-5 mb-4">
+        <div id="alert-card-inventory" class="bg-charcoal border border-border-gray rounded-2xl p-5 mb-4 alert-dismiss">
             <div class="flex items-start gap-4 mb-4">
                 <div class="w-12 h-12 bg-alert-orange/10 rounded-xl flex items-center justify-center flex-shrink-0">
                     <i class="fa-solid fa-box text-alert-orange text-xl"></i>
@@ -170,7 +190,7 @@
                 <div class="flex-1">
                     <h3 class="text-base font-bold font-grotesk text-white mb-2">Reposición Sugerida</h3>
                     <p class="text-sm text-gray-300 font-inter leading-relaxed mb-3">Se agotará la Cerveza Pilsen para el viernes. IA sugiere comprar 12 cajas.</p>
-                    <a href="#" class="text-sm font-semibold text-electric-cyan font-inter inline-flex items-center gap-1">
+                    <a href="/stock/shopping-list/index.html" class="text-sm font-semibold text-electric-cyan font-inter inline-flex items-center gap-1">
                         Ver Lista de Compra
                         <i class="fa-solid fa-chevron-right text-xs"></i>
                     </a>
@@ -178,7 +198,7 @@
             </div>
         </div>
 
-        <div id="alert-card-recommendation" class="bg-charcoal border border-border-gray rounded-2xl p-5 mb-4">
+        <div id="alert-card-recommendation" class="bg-charcoal border border-border-gray rounded-2xl p-5 mb-4 alert-dismiss">
             <div class="flex items-start gap-4">
                 <div class="w-12 h-12 bg-electric-cyan/10 rounded-xl flex items-center justify-center flex-shrink-0">
                     <i class="fa-solid fa-lightbulb text-electric-cyan text-xl"></i>
@@ -186,10 +206,10 @@
                 <div class="flex-1">
                     <h3 class="text-base font-bold font-grotesk text-white mb-2">Sugerencia de Menú</h3>
                     <p class="text-sm text-gray-300 font-inter leading-relaxed mb-3">Basado en el clima cálido, IA recomienda promocionar bebidas frías. Incremento esperado: +15%.</p>
-                    <a href="#" class="text-sm font-semibold text-electric-cyan font-inter inline-flex items-center gap-1">
+                    <button id="btn-ver-detalles-menu" class="text-sm font-semibold text-electric-cyan font-inter inline-flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer">
                         Ver Detalles
                         <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -198,30 +218,419 @@
 
 </div>
 
-<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray">
+<!-- ==================== DIALOG: Ajustar Precio ==================== -->
+<div id="modal-ajustar-precio" class="modal-overlay fixed inset-0 bg-black/80 z-50 flex items-end" style="display:none; opacity:0;">
+    <div class="modal-sheet w-full bg-charcoal rounded-t-3xl max-h-[90vh] overflow-y-auto" style="transform: translateY(100%);">
+
+        <div class="sticky top-0 bg-charcoal border-b border-border-gray px-5 py-5 flex items-center justify-between z-10">
+            <h2 class="text-xl font-bold font-grotesk text-white">Ajustar Precio de Venta</h2>
+            <button class="modal-close w-10 h-10 flex items-center justify-center rounded-lg min-w-[44px] min-h-[44px]" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark text-gray-400 text-2xl"></i>
+            </button>
+        </div>
+
+        <div class="px-5 py-6">
+
+            <!-- Plato afectado -->
+            <div class="bg-deep-black border border-alert-red/30 rounded-xl p-4 mb-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 bg-alert-red/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-utensils text-alert-red text-2xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-bold font-grotesk text-white mb-1">Ceviche Clásico</h3>
+                        <p class="text-sm text-gray-400 font-inter">Ingrediente afectado: Limón Sutil (+25%)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparacion de margen -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-gray-400 font-inter mb-3">Impacto en Margen</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-deep-black border border-border-gray rounded-xl p-4 text-center">
+                        <p class="text-xs text-gray-500 font-inter mb-2">Margen Anterior</p>
+                        <p class="text-2xl font-bold text-success-green font-grotesk">28%</p>
+                        <div class="w-full h-2 bg-border-gray rounded-full mt-3 overflow-hidden">
+                            <div class="h-full bg-success-green rounded-full" style="width: 28%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-deep-black border border-alert-red/30 rounded-xl p-4 text-center">
+                        <p class="text-xs text-gray-500 font-inter mb-2">Margen Actual</p>
+                        <p class="text-2xl font-bold text-alert-red font-grotesk">18%</p>
+                        <div class="w-full h-2 bg-border-gray rounded-full mt-3 overflow-hidden">
+                            <div class="h-full bg-alert-red rounded-full" style="width: 18%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Precio actual -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-gray-400 font-inter mb-3">Precio Actual</h3>
+                <div class="bg-deep-black border border-border-gray rounded-xl p-5 text-center">
+                    <p class="text-4xl font-bold text-white font-grotesk">S/. 35.00</p>
+                </div>
+            </div>
+
+            <!-- Recomendacion IA -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-gray-400 font-inter mb-3">Recomendación IA</h3>
+                <div class="bg-gradient-to-br from-electric-cyan/10 to-electric-cyan/5 border-2 border-electric-cyan/40 rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-electric-cyan/20 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-wand-magic-sparkles text-electric-cyan text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-base font-bold text-white font-grotesk">S/. 38.00</p>
+                            <p class="text-xs text-gray-400 font-inter">Aumentar S/. 3.00 (+8.6%)</p>
+                        </div>
+                    </div>
+                    <div class="bg-deep-black/50 rounded-lg p-3 mb-3">
+                        <div class="flex items-center justify-between text-sm font-inter">
+                            <span class="text-gray-400">Nuevo margen estimado:</span>
+                            <span class="text-success-green font-bold">26%</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 font-inter leading-relaxed">Precio competitivo dentro del rango de mercado (S/. 35 - S/. 42) para ceviches en la zona.</p>
+                </div>
+            </div>
+
+            <!-- Input precio manual -->
+            <div class="mb-8">
+                <h3 class="text-sm font-semibold text-gray-400 font-inter mb-3">O define tu precio</h3>
+                <div class="bg-deep-black border-2 border-border-gray rounded-xl p-4 flex items-center gap-3 focus-within:border-electric-cyan transition-colors">
+                    <span class="text-2xl font-bold text-electric-cyan font-grotesk">S/.</span>
+                    <input id="input-precio-custom" type="number" step="0.50" min="1" placeholder="0.00" class="bg-transparent text-2xl font-bold text-white font-grotesk flex-1 outline-none w-full">
+                </div>
+                <div id="custom-margin-preview" class="mt-3 hidden">
+                    <div class="bg-deep-black/50 border border-border-gray rounded-lg p-3">
+                        <div class="flex items-center justify-between text-sm font-inter">
+                            <span class="text-gray-400">Margen con este precio:</span>
+                            <span id="custom-margin-value" class="font-bold font-grotesk">--%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer sticky -->
+        <div class="sticky bottom-0 bg-charcoal border-t border-border-gray px-5 py-5">
+            <button id="btn-aplicar-sugerido" class="w-full bg-electric-cyan text-deep-black font-bold text-base py-4 rounded-xl font-grotesk flex items-center justify-center gap-2 mb-3 min-h-[52px]">
+                <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+                Aplicar Precio Sugerido (S/. 38.00)
+            </button>
+            <button id="btn-aplicar-manual" class="w-full bg-transparent border-2 border-border-gray text-white font-semibold text-sm py-3.5 rounded-xl font-inter min-h-[48px] hidden">
+                Aplicar Precio Manual
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ==================== DIALOG: Ver Detalles Sugerencia Menu ==================== -->
+<div id="modal-detalle-menu" class="modal-overlay fixed inset-0 bg-black/80 z-50 flex items-end" style="display:none; opacity:0;">
+    <div class="modal-sheet w-full bg-charcoal rounded-t-3xl max-h-[90vh] overflow-y-auto" style="transform: translateY(100%);">
+
+        <div class="sticky top-0 bg-charcoal border-b border-border-gray px-5 py-5 flex items-center justify-between z-10">
+            <h2 class="text-lg font-bold font-grotesk text-white">Sugerencia de Menú</h2>
+            <button class="modal-close w-10 h-10 flex items-center justify-center rounded-lg min-w-[44px] min-h-[44px]" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark text-gray-400 text-2xl"></i>
+            </button>
+        </div>
+
+        <div class="px-5 py-6">
+
+            <!-- Contexto IA -->
+            <div class="bg-gradient-to-br from-electric-cyan/10 to-electric-cyan/5 border border-electric-cyan/30 rounded-xl p-5 mb-6">
+                <div class="flex items-start gap-3 mb-3">
+                    <div class="w-10 h-10 bg-electric-cyan/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-robot text-electric-cyan text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold font-grotesk text-white mb-1">Análisis de GastronomIA</h3>
+                        <p class="text-xs text-gray-400 font-inter">Basado en datos de clima, ventas y tendencias</p>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-300 font-inter leading-relaxed">
+                    La temperatura promedio de hoy es <span class="text-white font-semibold">31°C</span>. En días similares, las bebidas frías representan hasta el <span class="text-electric-cyan font-semibold">40% de las ventas</span> vs. el 25% habitual.
+                </p>
+            </div>
+
+            <!-- Bebidas recomendadas -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-gray-400 font-inter mb-3">Bebidas a Promocionar</h3>
+                <div class="space-y-3">
+
+                    <div class="bg-deep-black border border-border-gray rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-alert-orange/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa-solid fa-beer-mug-empty text-alert-orange text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white font-inter">Chicha Morada</h4>
+                                    <p class="text-xs text-gray-500 font-inter">Jarra 1L</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-bold text-white font-grotesk">S/. 15.00</p>
+                                <p class="text-xs text-success-green font-inter font-semibold">Margen: 62%</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-trend-up text-success-green text-xs"></i>
+                            <span class="text-xs text-gray-400 font-inter">Vendida 45 veces esta semana (+30%)</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-deep-black border border-border-gray rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-success-green/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa-solid fa-glass-water text-success-green text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white font-inter">Limonada Frozen</h4>
+                                    <p class="text-xs text-gray-500 font-inter">Vaso 500ml</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-bold text-white font-grotesk">S/. 12.00</p>
+                                <p class="text-xs text-success-green font-inter font-semibold">Margen: 70%</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-trend-up text-success-green text-xs"></i>
+                            <span class="text-xs text-gray-400 font-inter">Vendida 38 veces esta semana (+22%)</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-deep-black border border-border-gray rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-electric-cyan/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa-solid fa-martini-glass-citrus text-electric-cyan text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white font-inter">Pisco Sour</h4>
+                                    <p class="text-xs text-gray-500 font-inter">Copa clásica</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-bold text-white font-grotesk">S/. 28.00</p>
+                                <p class="text-xs text-success-green font-inter font-semibold">Margen: 55%</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-trend-up text-success-green text-xs"></i>
+                            <span class="text-xs text-gray-400 font-inter">Vendida 28 veces esta semana (+18%)</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Impacto estimado -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-gray-400 font-inter mb-3">Impacto Estimado</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-deep-black border border-border-gray rounded-xl p-4 text-center">
+                        <p class="text-xs text-gray-500 font-inter mb-2">Ventas Adicionales</p>
+                        <p class="text-2xl font-bold text-success-green font-grotesk">+15%</p>
+                        <p class="text-xs text-gray-400 font-inter mt-1">~S/. 370 hoy</p>
+                    </div>
+                    <div class="bg-deep-black border border-border-gray rounded-xl p-4 text-center">
+                        <p class="text-xs text-gray-500 font-inter mb-2">Margen Promedio</p>
+                        <p class="text-2xl font-bold text-electric-cyan font-grotesk">62%</p>
+                        <p class="text-xs text-gray-400 font-inter mt-1">Alto rendimiento</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accion sugerida -->
+            <div class="bg-deep-black border border-electric-cyan/20 rounded-xl p-4 mb-6">
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-lightbulb text-electric-cyan text-lg mt-0.5"></i>
+                    <div>
+                        <p class="text-sm font-semibold text-white font-inter mb-1">Acción sugerida</p>
+                        <p class="text-xs text-gray-300 font-inter leading-relaxed">Coloca un cartel en las mesas destacando "Bebidas del día" con estas 3 opciones. Puedes usar el POS para activar una alerta al mesero cuando tome el pedido.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="sticky bottom-0 bg-charcoal border-t border-border-gray px-5 py-5">
+            <button id="btn-activar-promo" class="w-full bg-electric-cyan text-deep-black font-bold text-base py-4 rounded-xl font-grotesk flex items-center justify-center gap-2 mb-3 min-h-[52px]">
+                <i class="fa-solid fa-bullhorn text-base"></i>
+                Activar Promoción en POS
+            </button>
+            <button class="modal-close w-full bg-transparent border border-border-gray text-white font-semibold text-sm py-3 rounded-xl font-inter min-h-[44px]">
+                Cerrar
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ==================== DIALOG: Confirmacion de accion ==================== -->
+<div id="toast-confirmacion" class="fixed top-6 left-5 right-5 z-[60] hidden">
+    <div class="bg-success-green/20 border border-success-green/40 rounded-xl px-5 py-4 flex items-center gap-3 backdrop-blur-sm">
+        <div class="w-8 h-8 bg-success-green rounded-lg flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-check text-white text-sm"></i>
+        </div>
+        <p id="toast-texto" class="text-sm font-semibold text-white font-inter flex-1"></p>
+    </div>
+</div>
+
+<!-- ==================== Bottom Nav ==================== -->
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-30">
     <div class="flex items-center justify-around h-20 px-3">
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        <a href="/home/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-house text-electric-cyan text-xl"></i>
             <span class="text-xs font-medium text-electric-cyan font-inter">Home</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/pos/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-utensils text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">POS</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/stock/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-box-open text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">Stock</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/chat/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/menu/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
-        </button>
+        </a>
     </div>
 </nav>
 
+<script>
+(function() {
+    // ========== Utilidades Modales ==========
+    function openModal(modalId) {
+        var modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.style.display = 'flex';
+        requestAnimationFrame(function() {
+            modal.style.opacity = '1';
+            modal.querySelector('.modal-sheet').style.transform = 'translateY(0)';
+        });
+    }
 
-</body></html>
+    function closeModal(modalId) {
+        var modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.style.opacity = '0';
+        modal.querySelector('.modal-sheet').style.transform = 'translateY(100%)';
+        setTimeout(function() {
+            modal.style.display = 'none';
+        }, 300);
+    }
+
+    // Cerrar modales al hacer click en overlay o boton .modal-close
+    document.querySelectorAll('.modal-overlay').forEach(function(modal) {
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal(modal.id);
+        });
+        modal.querySelectorAll('.modal-close').forEach(function(btn) {
+            btn.addEventListener('click', function() { closeModal(modal.id); });
+        });
+    });
+
+    // ========== Toast ==========
+    function showToast(texto) {
+        var toast = document.getElementById('toast-confirmacion');
+        document.getElementById('toast-texto').textContent = texto;
+        toast.classList.remove('hidden');
+        setTimeout(function() { toast.classList.add('hidden'); }, 3000);
+    }
+
+    // ========== Dismiss Alertas (Ignorar) ==========
+    document.querySelectorAll('.btn-ignorar').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var card = this.closest('.alert-dismiss');
+            if (card) {
+                card.classList.add('dismissed');
+                setTimeout(function() { card.style.display = 'none'; }, 400);
+            }
+        });
+    });
+
+    // ========== Dialog: Ajustar Precio ==========
+    document.getElementById('btn-ajustar-precio').addEventListener('click', function() {
+        openModal('modal-ajustar-precio');
+    });
+
+    // Calculo margen con precio custom
+    var inputPrecio = document.getElementById('input-precio-custom');
+    var marginPreview = document.getElementById('custom-margin-preview');
+    var marginValue = document.getElementById('custom-margin-value');
+    var btnManual = document.getElementById('btn-aplicar-manual');
+    var costoPlato = 28.70; // costo estimado del ceviche con limon caro
+
+    inputPrecio.addEventListener('input', function() {
+        var precio = parseFloat(this.value);
+        if (precio > 0) {
+            var margen = ((precio - costoPlato) / precio * 100).toFixed(0);
+            marginPreview.classList.remove('hidden');
+            marginValue.textContent = margen + '%';
+            if (margen >= 25) {
+                marginValue.className = 'font-bold font-grotesk text-success-green';
+            } else if (margen >= 18) {
+                marginValue.className = 'font-bold font-grotesk text-alert-orange';
+            } else {
+                marginValue.className = 'font-bold font-grotesk text-alert-red';
+            }
+            btnManual.classList.remove('hidden');
+        } else {
+            marginPreview.classList.add('hidden');
+            btnManual.classList.add('hidden');
+        }
+    });
+
+    document.getElementById('btn-aplicar-sugerido').addEventListener('click', function() {
+        closeModal('modal-ajustar-precio');
+        // Dismiss la alerta de costo
+        var card = document.getElementById('alert-card-cost');
+        card.classList.add('dismissed');
+        setTimeout(function() { card.style.display = 'none'; }, 400);
+        showToast('Precio del Ceviche Clásico actualizado a S/. 38.00');
+    });
+
+    document.getElementById('btn-aplicar-manual').addEventListener('click', function() {
+        var precio = parseFloat(inputPrecio.value);
+        if (precio > 0) {
+            closeModal('modal-ajustar-precio');
+            var card = document.getElementById('alert-card-cost');
+            card.classList.add('dismissed');
+            setTimeout(function() { card.style.display = 'none'; }, 400);
+            showToast('Precio del Ceviche Clásico actualizado a S/. ' + precio.toFixed(2));
+        }
+    });
+
+    // ========== Dialog: Ver Detalles Menu ==========
+    document.getElementById('btn-ver-detalles-menu').addEventListener('click', function() {
+        openModal('modal-detalle-menu');
+    });
+
+    document.getElementById('btn-activar-promo').addEventListener('click', function() {
+        closeModal('modal-detalle-menu');
+        // Dismiss la alerta de recomendacion
+        var card = document.getElementById('alert-card-recommendation');
+        card.classList.add('dismissed');
+        setTimeout(function() { card.style.display = 'none'; }, 400);
+        showToast('Promoción de bebidas frías activada en el POS');
+    });
+})();
+</script>
+
+</body>
+</html>

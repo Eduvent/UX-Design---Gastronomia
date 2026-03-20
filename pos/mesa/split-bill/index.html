@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Split Bill</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'deep-black': '#0A0A0A',
+                        'charcoal': '#141414',
+                        'border-gray': '#2A2A2A',
+                        'electric-cyan': '#00F0FF',
+                        'success-green': '#10B981',
+                        'alert-orange': '#F59E0B',
+                        'neon-blue': '#3B82F6',
+                        'alert-red': '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .tab-active {
+            border-bottom: 3px solid #00F0FF;
+        }
+    </style>
+</head>
+<body class="bg-deep-black text-white">
+
+<div id="split-bill-container" class="min-h-screen pb-40">
+    
+    <header id="header" class="px-5 pt-6 pb-4 border-b border-border-gray">
+        <div class="flex items-center justify-between mb-3">
+            <a href="/pos/mesa/index.html" class="w-10 h-10 flex items-center justify-center min-w-[44px] min-h-[44px]">
+                <i class="fa-solid fa-chevron-left text-white text-xl"></i>
+            </a>
+            <div class="flex-1 text-center">
+                <h1 class="text-xl font-bold font-grotesk text-white">Dividir Cuenta</h1>
+                <p class="text-xs text-gray-400 font-inter mt-1">Mesa 04</p>
+            </div>
+            <div class="w-10"></div>
+        </div>
+    </header>
+
+    <section id="split-tabs" class="border-b border-border-gray">
+        <div class="flex items-center">
+            <button id="tab-persona" class="flex-1 py-4 text-center font-semibold font-inter text-sm tab-active text-electric-cyan border-b-2 border-electric-cyan min-h-[52px]">
+                Por persona
+            </button>
+            <button id="tab-items" class="flex-1 py-4 text-center font-semibold font-inter text-sm text-gray-400 border-b-2 border-transparent min-h-[52px]">
+                Por items
+            </button>
+        </div>
+    </section>
+
+    <div id="persona-view" class="px-5 py-4">
+        
+        <div id="summary-bar" class="bg-charcoal rounded-xl p-4 mb-4 border border-border-gray">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-sm text-gray-400 font-inter">Total cuenta:</span>
+                <span class="text-xl font-bold text-white font-grotesk">S/. 145.00</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-400 font-inter">Personas:</span>
+                <div class="flex items-center gap-3">
+                    <button id="minus-person" class="w-9 h-9 flex items-center justify-center bg-deep-black rounded-lg min-w-[44px] min-h-[44px] border border-border-gray">
+                        <i class="fa-solid fa-minus text-white text-sm"></i>
+                    </button>
+                    <span id="person-count" class="text-lg font-bold text-white font-grotesk min-w-[24px] text-center">2</span>
+                    <button id="plus-person" class="w-9 h-9 flex items-center justify-center bg-electric-cyan rounded-lg min-w-[44px] min-h-[44px]">
+                        <i class="fa-solid fa-plus text-deep-black text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="split-toggles" class="space-y-3 mb-5">
+            <div class="bg-charcoal rounded-xl p-4 border border-border-gray flex items-center justify-between min-h-[60px]">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-percent text-electric-cyan text-lg"></i>
+                    <div>
+                        <p class="text-sm font-semibold text-white font-inter">Incluir servicio (10%)</p>
+                        <p class="text-xs text-gray-400 font-inter">+S/. 14.50</p>
+                    </div>
+                </div>
+                <div id="toggle-service" class="w-12 h-7 bg-electric-cyan rounded-full flex items-center px-1 cursor-pointer">
+                    <div class="w-5 h-5 bg-deep-black rounded-full ml-auto"></div>
+                </div>
+            </div>
+            <div class="bg-charcoal rounded-xl p-4 border border-border-gray flex items-center justify-between min-h-[60px]">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-file-invoice text-electric-cyan text-lg"></i>
+                    <div>
+                        <p class="text-sm font-semibold text-white font-inter">Incluir IGV (18%)</p>
+                        <p class="text-xs text-gray-400 font-inter">+S/. 26.10</p>
+                    </div>
+                </div>
+                <div id="toggle-tax" class="w-12 h-7 bg-electric-cyan rounded-full flex items-center px-1 cursor-pointer">
+                    <div class="w-5 h-5 bg-deep-black rounded-full ml-auto"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="per-person-breakdown" class="space-y-3 mb-5">
+            <h3 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-users text-electric-cyan"></i>
+                División por persona
+            </h3>
+            
+            <div class="bg-charcoal rounded-xl p-4 border-2 border-electric-cyan">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-electric-cyan rounded-full flex items-center justify-center">
+                            <span class="text-deep-black font-bold font-grotesk">1</span>
+                        </div>
+                        <span class="text-sm font-semibold text-white font-inter">Persona 1</span>
+                    </div>
+                    <span class="text-lg font-bold text-electric-cyan font-grotesk">S/. 92.80</span>
+                </div>
+                <div class="text-xs text-gray-400 font-inter space-y-1 ml-13 pl-1">
+                    <div class="flex justify-between">
+                        <span>Subtotal:</span>
+                        <span>S/. 72.50</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Servicio (10%):</span>
+                        <span>S/. 7.25</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>IGV (18%):</span>
+                        <span>S/. 13.05</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-charcoal rounded-xl p-4 border border-border-gray">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-600 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold font-grotesk">2</span>
+                        </div>
+                        <span class="text-sm font-semibold text-white font-inter">Persona 2</span>
+                    </div>
+                    <span class="text-lg font-bold text-white font-grotesk">S/. 92.80</span>
+                </div>
+                <div class="text-xs text-gray-400 font-inter space-y-1 ml-13 pl-1">
+                    <div class="flex justify-between">
+                        <span>Subtotal:</span>
+                        <span>S/. 72.50</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Servicio (10%):</span>
+                        <span>S/. 7.25</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>IGV (18%):</span>
+                        <span>S/. 13.05</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="items-included" class="mb-5">
+            <h3 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-electric-cyan"></i>
+                Items en la cuenta
+            </h3>
+            <div class="space-y-2">
+                <div class="bg-charcoal rounded-xl p-3 border border-border-gray flex items-center justify-between">
+                    <div class="flex items-center gap-3 flex-1">
+                        <div class="w-2 h-2 bg-success-green rounded-full"></div>
+                        <div class="flex-1">
+                            <p class="text-sm font-semibold text-white font-inter">Ceviche Clasico</p>
+                            <p class="text-xs text-gray-400 font-inter">x1</p>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-white font-inter">S/. 38.00</span>
+                </div>
+                <div class="bg-charcoal rounded-xl p-3 border border-border-gray flex items-center justify-between">
+                    <div class="flex items-center gap-3 flex-1">
+                        <div class="w-2 h-2 bg-alert-orange rounded-full"></div>
+                        <div class="flex-1">
+                            <p class="text-sm font-semibold text-white font-inter">Lomo Saltado</p>
+                            <p class="text-xs text-gray-400 font-inter">x1</p>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-white font-inter">S/. 42.00</span>
+                </div>
+                <div class="bg-charcoal rounded-xl p-3 border border-border-gray flex items-center justify-between">
+                    <div class="flex items-center gap-3 flex-1">
+                        <div class="w-2 h-2 bg-success-green rounded-full"></div>
+                        <div class="flex-1">
+                            <p class="text-sm font-semibold text-white font-inter">Chicha Morada 1L</p>
+                            <p class="text-xs text-gray-400 font-inter">x2</p>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-white font-inter">S/. 24.00</span>
+                </div>
+                <div class="bg-charcoal rounded-xl p-3 border border-border-gray flex items-center justify-between">
+                    <div class="flex items-center gap-3 flex-1">
+                        <div class="w-2 h-2 bg-neon-blue rounded-full"></div>
+                        <div class="flex-1">
+                            <p class="text-sm font-semibold text-white font-inter">Pisco Sour</p>
+                            <p class="text-xs text-gray-400 font-inter">x1</p>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-white font-inter">S/. 28.00</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="items-view" class="px-5 py-4 hidden">
+        
+        <div id="split-columns" class="mb-5">
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="bg-charcoal rounded-xl p-4 border-2 border-electric-cyan">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-electric-cyan rounded-full flex items-center justify-center">
+                                <span class="text-deep-black font-bold font-grotesk text-sm">1</span>
+                            </div>
+                            <span class="text-sm font-semibold text-white font-inter">Cuenta 1</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mb-3 min-h-[120px]">
+                        <div class="bg-deep-black rounded-lg p-2 border border-border-gray">
+                            <p class="text-xs font-semibold text-white font-inter">Ceviche Clasico</p>
+                            <p class="text-xs text-gray-400 font-inter">S/. 38.00</p>
+                        </div>
+                        <div class="bg-deep-black rounded-lg p-2 border border-border-gray">
+                            <p class="text-xs font-semibold text-white font-inter">Chicha Morada 1L</p>
+                            <p class="text-xs text-gray-400 font-inter">S/. 12.00</p>
+                        </div>
+                    </div>
+                    <div class="border-t border-border-gray pt-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-400 font-inter">Total:</span>
+                            <span class="text-base font-bold text-electric-cyan font-grotesk">S/. 50.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-charcoal rounded-xl p-4 border border-border-gray">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                <span class="text-white font-bold font-grotesk text-sm">2</span>
+                            </div>
+                            <span class="text-sm font-semibold text-white font-inter">Cuenta 2</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mb-3 min-h-[120px]">
+                        <div class="bg-deep-black rounded-lg p-2 border border-border-gray">
+                            <p class="text-xs font-semibold text-white font-inter">Lomo Saltado</p>
+                            <p class="text-xs text-gray-400 font-inter">S/. 42.00</p>
+                        </div>
+                        <div class="bg-deep-black rounded-lg p-2 border border-border-gray">
+                            <p class="text-xs font-semibold text-white font-inter">Pisco Sour</p>
+                            <p class="text-xs text-gray-400 font-inter">S/. 28.00</p>
+                        </div>
+                    </div>
+                    <div class="border-t border-border-gray pt-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-400 font-inter">Total:</span>
+                            <span class="text-base font-bold text-white font-grotesk">S/. 70.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="add-cuenta" class="w-full bg-charcoal border-2 border-dashed border-border-gray rounded-xl p-4 flex items-center justify-center gap-2 min-h-[56px]">
+                <i class="fa-solid fa-plus text-electric-cyan"></i>
+                <span class="text-sm font-semibold text-electric-cyan font-inter">Agregar cuenta</span>
+            </button>
+        </div>
+
+        <div id="available-items" class="mb-5">
+            <h3 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-hand-pointer text-electric-cyan"></i>
+                Toca para asignar
+            </h3>
+            <div class="space-y-2">
+                <button class="w-full bg-charcoal rounded-xl p-3 border border-border-gray flex items-center justify-between min-h-[60px] text-left">
+                    <div class="flex items-center gap-3 flex-1">
+                        <div class="w-2 h-2 bg-success-green rounded-full"></div>
+                        <div class="flex-1">
+                            <p class="text-sm font-semibold text-white font-inter">Chicha Morada 1L</p>
+                            <p class="text-xs text-gray-400 font-inter">1 restante</p>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-white font-inter">S/. 12.00</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="split-toggles-items" class="space-y-3 mb-5">
+            <div class="bg-charcoal rounded-xl p-4 border border-border-gray flex items-center justify-between min-h-[60px]">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-percent text-electric-cyan text-lg"></i>
+                    <div>
+                        <p class="text-sm font-semibold text-white font-inter">Incluir servicio (10%)</p>
+                        <p class="text-xs text-gray-400 font-inter">+S/. 14.50</p>
+                    </div>
+                </div>
+                <div id="toggle-service-items" class="w-12 h-7 bg-electric-cyan rounded-full flex items-center px-1 cursor-pointer">
+                    <div class="w-5 h-5 bg-deep-black rounded-full ml-auto"></div>
+                </div>
+            </div>
+            <div class="bg-charcoal rounded-xl p-4 border border-border-gray flex items-center justify-between min-h-[60px]">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-file-invoice text-electric-cyan text-lg"></i>
+                    <div>
+                        <p class="text-sm font-semibold text-white font-inter">Incluir IGV (18%)</p>
+                        <p class="text-xs text-gray-400 font-inter">+S/. 26.10</p>
+                    </div>
+                </div>
+                <div id="toggle-tax-items" class="w-12 h-7 bg-electric-cyan rounded-full flex items-center px-1 cursor-pointer">
+                    <div class="w-5 h-5 bg-deep-black rounded-full ml-auto"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div id="sticky-bottom-actions" class="fixed bottom-20 left-0 right-0 px-5 py-4 bg-deep-black border-t border-border-gray">
+    <div class="mb-3">
+        <div class="flex items-center justify-between mb-2">
+            <span class="text-sm text-gray-400 font-inter">Total final:</span>
+            <span class="text-2xl font-bold text-white font-grotesk">S/. 185.60</span>
+        </div>
+        <p class="text-xs text-gray-500 font-inter">Base: S/. 145.00 + Servicio: S/. 14.50 + IGV: S/. 26.10</p>
+    </div>
+    <a href="/pos/checkout/index.html" id="continue-payment" class="w-full bg-electric-cyan text-deep-black font-bold text-base py-4 rounded-xl font-inter min-h-[56px] flex items-center justify-center">
+        Continuar a Cobro
+    </a>
+</div>
+
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-40">
+    <div class="flex items-center justify-around h-20 px-3">
+        <a href="/home/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-house text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
+        </a>
+        <a href="/pos/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-utensils text-electric-cyan text-xl"></i>
+            <span class="text-xs font-medium text-electric-cyan font-inter">POS</span>
+        </a>
+        <a href="/stock/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-box-open text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Stock</span>
+        </a>
+        <a href="/chat/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
+        </a>
+        <a href="/menu/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
+        </a>
+    </div>
+</nav>
+
+<script>
+window.addEventListener('load', function() {
+    let personCount = 2;
+    let serviceEnabled = true;
+    let taxEnabled = true;
+    const baseTotal = 145.00;
+
+    const backButton = document.querySelector('#header button');
+    backButton.addEventListener('click', function() {
+        this.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1)';
+        }, 150);
+    });
+
+    const tabPersona = document.getElementById('tab-persona');
+    const tabItems = document.getElementById('tab-items');
+    const personaView = document.getElementById('persona-view');
+    const itemsView = document.getElementById('items-view');
+
+    tabPersona.addEventListener('click', function() {
+        tabPersona.classList.add('tab-active', 'text-electric-cyan', 'border-electric-cyan');
+        tabPersona.classList.remove('text-gray-400', 'border-transparent');
+        tabItems.classList.remove('tab-active', 'text-electric-cyan', 'border-electric-cyan');
+        tabItems.classList.add('text-gray-400', 'border-transparent');
+        personaView.classList.remove('hidden');
+        itemsView.classList.add('hidden');
+    });
+
+    tabItems.addEventListener('click', function() {
+        tabItems.classList.add('tab-active', 'text-electric-cyan', 'border-electric-cyan');
+        tabItems.classList.remove('text-gray-400', 'border-transparent');
+        tabPersona.classList.remove('tab-active', 'text-electric-cyan', 'border-electric-cyan');
+        tabPersona.classList.add('text-gray-400', 'border-transparent');
+        itemsView.classList.remove('hidden');
+        personaView.classList.add('hidden');
+    });
+
+    const minusPersonBtn = document.getElementById('minus-person');
+    const plusPersonBtn = document.getElementById('plus-person');
+    const personCountDisplay = document.getElementById('person-count');
+
+    minusPersonBtn.addEventListener('click', function() {
+        if (personCount > 1) {
+            personCount--;
+            personCountDisplay.textContent = personCount;
+            updateTotal();
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        }
+    });
+
+    plusPersonBtn.addEventListener('click', function() {
+        personCount++;
+        personCountDisplay.textContent = personCount;
+        updateTotal();
+        this.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1)';
+        }, 150);
+    });
+
+    const toggleService = document.getElementById('toggle-service');
+    const toggleTax = document.getElementById('toggle-tax');
+    const toggleServiceItems = document.getElementById('toggle-service-items');
+    const toggleTaxItems = document.getElementById('toggle-tax-items');
+
+    function toggleSwitch(toggle, enabled) {
+        const knob = toggle.querySelector('div');
+        if (enabled) {
+            toggle.classList.add('bg-electric-cyan');
+            toggle.classList.remove('bg-border-gray');
+            knob.classList.remove('ml-0');
+            knob.classList.add('ml-auto');
+        } else {
+            toggle.classList.remove('bg-electric-cyan');
+            toggle.classList.add('bg-border-gray');
+            knob.classList.remove('ml-auto');
+            knob.classList.add('ml-0');
+        }
+    }
+
+    toggleService.addEventListener('click', function() {
+        serviceEnabled = !serviceEnabled;
+        toggleSwitch(this, serviceEnabled);
+        updateTotal();
+    });
+
+    toggleTax.addEventListener('click', function() {
+        taxEnabled = !taxEnabled;
+        toggleSwitch(this, taxEnabled);
+        updateTotal();
+    });
+
+    toggleServiceItems.addEventListener('click', function() {
+        serviceEnabled = !serviceEnabled;
+        toggleSwitch(this, serviceEnabled);
+        updateTotal();
+    });
+
+    toggleTaxItems.addEventListener('click', function() {
+        taxEnabled = !taxEnabled;
+        toggleSwitch(this, taxEnabled);
+        updateTotal();
+    });
+
+    function updateTotal() {
+        let total = baseTotal;
+        let serviceAmount = 0;
+        let taxAmount = 0;
+
+        if (serviceEnabled) {
+            serviceAmount = baseTotal * 0.10;
+            total += serviceAmount;
+        }
+        if (taxEnabled) {
+            taxAmount = baseTotal * 0.18;
+            total += taxAmount;
+        }
+
+        const totalDisplay = document.querySelector('#sticky-bottom-actions .text-2xl');
+        const detailsDisplay = document.querySelector('#sticky-bottom-actions .text-xs');
+        
+        totalDisplay.textContent = 'S/. ' + total.toFixed(2);
+        detailsDisplay.textContent = 'Base: S/. ' + baseTotal.toFixed(2) + 
+            ' + Servicio: S/. ' + serviceAmount.toFixed(2) + 
+            ' + IGV: S/. ' + taxAmount.toFixed(2);
+    }
+
+    const continueButton = document.getElementById('continue-payment');
+    continueButton.addEventListener('click', function() {
+        this.style.transform = 'scale(0.97)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1)';
+        }, 150);
+    });
+
+    const addCuentaBtn = document.getElementById('add-cuenta');
+    if (addCuentaBtn) {
+        addCuentaBtn.addEventListener('click', function() {
+            this.style.transform = 'scale(0.97)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+    }
+
+    const navButtons = document.querySelectorAll('#bottom-nav button');
+    navButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            navButtons.forEach(b => {
+                b.querySelector('i').classList.remove('text-electric-cyan');
+                b.querySelector('i').classList.add('text-gray-400');
+                b.querySelector('span').classList.remove('text-electric-cyan');
+                b.querySelector('span').classList.add('text-gray-400');
+            });
+            this.querySelector('i').classList.remove('text-gray-400');
+            this.querySelector('i').classList.add('text-electric-cyan');
+            this.querySelector('span').classList.remove('text-gray-400');
+            this.querySelector('span').classList.add('text-electric-cyan');
+        });
+    });
+});
+</script>
+
+</body>
+</html>

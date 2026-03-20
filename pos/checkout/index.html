@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'deep-black': '#0A0A0A',
+                        'charcoal': '#141414',
+                        'border-gray': '#2A2A2A',
+                        'electric-cyan': '#00F0FF',
+                        'success-green': '#10B981',
+                        'alert-orange': '#F59E0B',
+                        'neon-blue': '#3B82F6',
+                        'alert-red': '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-sheet {
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .modal-overlay.active .modal-sheet {
+            transform: translateY(0);
+        }
+        .toast-notification {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        @keyframes check-scale {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .animate-check { animation: check-scale 0.5s ease-out; }
+    </style>
+</head>
+<body class="bg-deep-black text-white">
+
+<div id="checkout-container" class="min-h-screen pb-48">
+    
+    <header id="header" class="px-5 pt-6 pb-4 border-b border-border-gray">
+        <div class="flex items-center justify-between mb-3">
+            <a href="/pos/mesa/index.html" id="back-btn" class="w-10 h-10 flex items-center justify-center min-w-[44px] min-h-[44px]">
+                <i class="fa-solid fa-chevron-left text-white text-xl"></i>
+            </a>
+            <div class="flex-1 text-center">
+                <h1 class="text-xl font-bold font-grotesk text-white">Cobrar Cuenta</h1>
+                <p class="text-xs text-gray-400 font-inter mt-1">Mesa 04</p>
+            </div>
+            <div class="w-10"></div>
+        </div>
+    </header>
+
+    <section id="order-summary-section" class="px-5 py-4 border-b border-border-gray">
+        <h2 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-receipt text-electric-cyan"></i>
+            Resumen de cuenta
+        </h2>
+        
+        <div class="space-y-2 mb-4">
+            <div class="flex items-center justify-between text-sm font-inter">
+                <span class="text-gray-400">Subtotal (4 items):</span>
+                <span class="text-white font-semibold">S/. 145.00</span>
+            </div>
+            <div class="flex items-center justify-between text-sm font-inter">
+                <span class="text-gray-400">Servicio (10%):</span>
+                <span class="text-white font-semibold">S/. 14.50</span>
+            </div>
+            <div class="flex items-center justify-between text-sm font-inter">
+                <span class="text-gray-400">IGV (18%):</span>
+                <span class="text-white font-semibold">S/. 26.10</span>
+            </div>
+            <div class="border-t border-border-gray pt-2 mt-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-base font-bold font-grotesk text-white">Total:</span>
+                    <span class="text-2xl font-bold font-grotesk text-electric-cyan">S/. 185.60</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="discount-section" class="px-5 py-4 border-b border-border-gray">
+        <h2 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-tag text-electric-cyan"></i>
+            Descuento (opcional)
+        </h2>
+        
+        <div class="grid grid-cols-2 gap-3 mb-3">
+            <button id="discount-5" class="bg-charcoal border border-border-gray rounded-xl p-3 text-center min-h-[56px] flex flex-col items-center justify-center">
+                <span class="text-xs text-gray-400 font-inter">Descuento</span>
+                <span class="text-base font-bold text-white font-grotesk">5%</span>
+            </button>
+            <button id="discount-10" class="bg-charcoal border border-border-gray rounded-xl p-3 text-center min-h-[56px] flex flex-col items-center justify-center">
+                <span class="text-xs text-gray-400 font-inter">Descuento</span>
+                <span class="text-base font-bold text-white font-grotesk">10%</span>
+            </button>
+            <button id="discount-15" class="bg-charcoal border border-border-gray rounded-xl p-3 text-center min-h-[56px] flex flex-col items-center justify-center">
+                <span class="text-xs text-gray-400 font-inter">Descuento</span>
+                <span class="text-base font-bold text-white font-grotesk">15%</span>
+            </button>
+            <button id="discount-custom" class="bg-charcoal border border-border-gray rounded-xl p-3 text-center min-h-[56px] flex flex-col items-center justify-center">
+                <i class="fa-solid fa-percent text-electric-cyan text-lg mb-1"></i>
+                <span class="text-xs font-semibold text-white font-inter">Personalizado</span>
+            </button>
+        </div>
+
+        <div id="discount-applied" class="bg-charcoal border border-electric-cyan rounded-xl p-3 hidden">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle text-electric-cyan"></i>
+                    <span class="text-sm font-semibold text-white font-inter">Descuento aplicado:</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="discount-amount" class="text-sm font-bold text-electric-cyan font-grotesk">-S/. 0.00</span>
+                    <button id="remove-discount" class="w-6 h-6 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark text-gray-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tip-section" class="px-5 py-4 border-b border-border-gray">
+        <h2 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-hand-holding-dollar text-electric-cyan"></i>
+            Propina (opcional)
+        </h2>
+        
+        <div class="grid grid-cols-4 gap-2 mb-3">
+            <button id="tip-5" class="bg-charcoal border border-border-gray rounded-xl p-3 text-center min-h-[56px] flex flex-col items-center justify-center">
+                <span class="text-base font-bold text-white font-grotesk">5%</span>
+            </button>
+            <button id="tip-10" class="bg-charcoal border border-border-gray rounded-xl p-3 text-center min-h-[56px] flex flex-col items-center justify-center">
+                <span class="text-base font-bold text-white font-grotesk">10%</span>
+            </button>
+            <button id="tip-15" class="bg-charcoal border border-border-gray rounded-xl p-3 text-center min-h-[56px] flex flex-col items-center justify-center">
+                <span class="text-base font-bold text-white font-grotesk">15%</span>
+            </button>
+            <button id="tip-custom" class="bg-charcoal border border-border-gray rounded-xl p-3 text-center min-h-[56px] flex items-center justify-center">
+                <i class="fa-solid fa-dollar-sign text-electric-cyan text-lg"></i>
+            </button>
+        </div>
+
+        <div id="tip-applied" class="bg-charcoal border border-electric-cyan rounded-xl p-3 hidden">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle text-electric-cyan"></i>
+                    <span class="text-sm font-semibold text-white font-inter">Propina agregada:</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="tip-amount" class="text-sm font-bold text-electric-cyan font-grotesk">+S/. 0.00</span>
+                    <button id="remove-tip" class="w-6 h-6 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark text-gray-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="payment-method-section" class="px-5 py-4">
+        <h2 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-credit-card text-electric-cyan"></i>
+            Método de pago
+        </h2>
+        
+        <div class="space-y-3">
+            <button id="payment-efectivo" class="w-full bg-charcoal border-2 border-electric-cyan rounded-xl p-4 flex items-center gap-3 min-h-[68px]">
+                <div class="w-12 h-12 bg-electric-cyan rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-money-bill-wave text-deep-black text-xl"></i>
+                </div>
+                <div class="flex-1 text-left">
+                    <p class="text-base font-bold text-white font-grotesk">Efectivo</p>
+                    <p class="text-xs text-gray-400 font-inter">Pago en efectivo</p>
+                </div>
+                <i class="fa-solid fa-check-circle text-electric-cyan text-xl"></i>
+            </button>
+
+            <button id="payment-tarjeta" class="w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center gap-3 min-h-[68px]">
+                <div class="w-12 h-12 bg-deep-black rounded-xl flex items-center justify-center border border-border-gray">
+                    <i class="fa-solid fa-credit-card text-gray-400 text-xl"></i>
+                </div>
+                <div class="flex-1 text-left">
+                    <p class="text-base font-bold text-white font-grotesk">Tarjeta</p>
+                    <p class="text-xs text-gray-400 font-inter">Débito o Crédito</p>
+                </div>
+                <i class="fa-regular fa-circle text-gray-400 text-xl"></i>
+            </button>
+
+            <button id="payment-qr" class="w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center gap-3 min-h-[68px]">
+                <div class="w-12 h-12 bg-deep-black rounded-xl flex items-center justify-center border border-border-gray">
+                    <i class="fa-solid fa-qrcode text-gray-400 text-xl"></i>
+                </div>
+                <div class="flex-1 text-left">
+                    <p class="text-base font-bold text-white font-grotesk">Código QR</p>
+                    <p class="text-xs text-gray-400 font-inter">Yape, Plin, etc.</p>
+                </div>
+                <i class="fa-regular fa-circle text-gray-400 text-xl"></i>
+            </button>
+
+            <button id="payment-mixto" class="w-full bg-charcoal border border-border-gray rounded-xl p-4 flex items-center gap-3 min-h-[68px]">
+                <div class="w-12 h-12 bg-deep-black rounded-xl flex items-center justify-center border border-border-gray">
+                    <i class="fa-solid fa-shuffle text-gray-400 text-xl"></i>
+                </div>
+                <div class="flex-1 text-left">
+                    <p class="text-base font-bold text-white font-grotesk">Pago Mixto</p>
+                    <p class="text-xs text-gray-400 font-inter">Combinar métodos</p>
+                </div>
+                <i class="fa-regular fa-circle text-gray-400 text-xl"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="notes-section" class="px-5 py-4 mb-6">
+        <h2 class="text-sm font-semibold font-grotesk text-gray-300 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-note-sticky text-electric-cyan"></i>
+            Notas adicionales (opcional)
+        </h2>
+        
+        <textarea id="payment-notes" placeholder="Ej: Cliente pidió factura, etc." class="w-full bg-charcoal border border-border-gray rounded-xl p-4 text-white font-inter text-sm min-h-[100px] resize-none focus:outline-none focus:border-electric-cyan"></textarea>
+    </section>
+
+</div>
+
+<div id="sticky-bottom-actions" class="fixed bottom-20 left-0 right-0 px-5 py-4 bg-deep-black border-t border-border-gray">
+    <div class="mb-3">
+        <div class="flex items-center justify-between mb-2">
+            <span class="text-sm text-gray-400 font-inter">Total a cobrar:</span>
+            <span id="final-total" class="text-2xl font-bold text-electric-cyan font-grotesk">S/. 185.60</span>
+        </div>
+        <p id="breakdown-text" class="text-xs text-gray-500 font-inter">Base: S/. 145.00 + Servicio: S/. 14.50 + IGV: S/. 26.10</p>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+        <button id="send-caja" class="bg-charcoal border-2 border-border-gray text-white font-bold text-base py-4 rounded-xl font-inter min-h-[56px]">
+            Enviar a Caja
+        </button>
+        <button id="cobrar-btn" class="bg-electric-cyan text-deep-black font-bold text-base py-4 rounded-xl font-inter min-h-[56px]">
+            Cobrar
+        </button>
+    </div>
+</div>
+
+<!-- Modal: Pago Exitoso -->
+<div id="modal-success" class="modal-overlay fixed inset-0 bg-black/80 z-50 flex items-center justify-center">
+    <div class="modal-sheet w-full max-w-sm bg-charcoal rounded-3xl p-8 text-center mx-4" style="transform: translateY(0);">
+        <div class="w-20 h-20 bg-success-green rounded-full flex items-center justify-center mx-auto mb-6 animate-check">
+            <i class="fa-solid fa-check text-deep-black text-3xl"></i>
+        </div>
+        <h3 class="text-2xl font-bold font-grotesk text-white mb-2">Pago Exitoso</h3>
+        <p id="success-total" class="text-lg text-electric-cyan font-bold font-grotesk mb-1">S/. 185.60</p>
+        <p class="text-sm text-gray-400 font-inter mb-6">Mesa 04 · Efectivo</p>
+
+        <div class="bg-deep-black rounded-xl p-4 mb-6 space-y-2">
+            <div class="flex justify-between text-sm font-inter">
+                <span class="text-gray-400">Comprobante</span>
+                <span class="text-white">Boleta B001-0847</span>
+            </div>
+            <div class="flex justify-between text-sm font-inter">
+                <span class="text-gray-400">Fecha</span>
+                <span class="text-white">20/03/2026 21:45</span>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <button id="btn-print-receipt" class="w-full bg-charcoal border border-border-gray text-white font-semibold font-grotesk py-3 rounded-xl flex items-center justify-center gap-2 min-h-[48px]">
+                <i class="fa-solid fa-print"></i>
+                Imprimir Boleta
+            </button>
+            <a href="/pos/index.html" class="w-full bg-electric-cyan text-deep-black font-bold font-grotesk py-4 rounded-xl min-h-[52px] flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check"></i>
+                Volver al POS
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Recibo por Comprobante -->
+<div id="modal-comprobante" class="modal-overlay fixed inset-0 bg-black/70 z-50 flex items-end justify-center">
+    <div class="modal-sheet w-full max-w-md bg-charcoal rounded-t-3xl p-6 pb-8">
+        <div class="w-10 h-1 bg-border-gray rounded-full mx-auto mb-6"></div>
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-electric-cyan/20 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-file-invoice text-electric-cyan"></i>
+            </div>
+            <h3 class="text-lg font-bold font-grotesk text-white">Tipo de Comprobante</h3>
+        </div>
+
+        <div class="space-y-3 mb-6">
+            <button class="comprobante-opt w-full bg-electric-cyan/10 border border-electric-cyan rounded-xl p-4 flex items-center justify-between min-h-[56px]" data-type="boleta">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-receipt text-electric-cyan"></i>
+                    <span class="text-sm font-semibold text-white font-grotesk">Boleta</span>
+                </div>
+                <i class="fa-solid fa-circle-check text-electric-cyan"></i>
+            </button>
+            <button class="comprobante-opt w-full bg-deep-black border border-border-gray rounded-xl p-4 flex items-center justify-between min-h-[56px]" data-type="factura">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-file-invoice-dollar text-gray-400"></i>
+                    <span class="text-sm font-semibold text-white font-grotesk">Factura</span>
+                </div>
+                <i class="fa-solid fa-circle text-border-gray"></i>
+            </button>
+        </div>
+
+        <div id="factura-fields" class="hidden space-y-3 mb-6">
+            <input type="text" placeholder="RUC" class="w-full bg-deep-black border border-border-gray rounded-xl py-3 px-4 text-white font-inter text-sm focus:border-electric-cyan focus:outline-none" inputmode="numeric">
+            <input type="text" placeholder="Razón Social" class="w-full bg-deep-black border border-border-gray rounded-xl py-3 px-4 text-white font-inter text-sm focus:border-electric-cyan focus:outline-none">
+        </div>
+
+        <button id="confirm-comprobante" class="w-full bg-electric-cyan text-deep-black font-bold font-grotesk py-4 rounded-xl min-h-[52px]">
+            Continuar con Cobro
+        </button>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast-notification fixed bottom-24 left-4 right-4 z-[60] bg-success-green text-deep-black px-4 py-3 rounded-xl flex items-center gap-3 shadow-lg max-w-md mx-auto">
+    <i class="fa-solid fa-circle-check text-lg"></i>
+    <span id="toast-message" class="text-sm font-semibold font-grotesk">Acción completada</span>
+</div>
+
+<!-- Bottom Nav -->
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-40">
+    <div class="flex items-center justify-around h-20 px-3">
+        <a href="/home/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-house text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
+        </a>
+        <a href="/pos/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-utensils text-electric-cyan text-xl"></i>
+            <span class="text-xs font-medium text-electric-cyan font-inter">POS</span>
+        </a>
+        <a href="/stock/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-box-open text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Stock</span>
+        </a>
+        <a href="/chat/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
+        </a>
+        <a href="/menu/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
+            <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
+            <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
+        </a>
+    </div>
+</nav>
+
+<script>
+window.addEventListener('load', function() {
+    const baseTotal = 145.00;
+    const serviceCharge = 14.50;
+    const igv = 26.10;
+    let discountPercent = 0;
+    let discountAmount = 0;
+    let tipPercent = 0;
+    let tipAmount = 0;
+
+    // --- Modal utilities ---
+    function openModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) { modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeAllModals() {
+        document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+        document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.modal-overlay').forEach(o => {
+        o.addEventListener('click', function(e) { if (e.target === this) closeAllModals(); });
+    });
+    document.querySelectorAll('.btn-close-modal').forEach(b => {
+        b.addEventListener('click', closeAllModals);
+    });
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        document.getElementById('toast-message').textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // --- Discount ---
+    const discountButtons = document.querySelectorAll('[id^="discount-"]');
+    const discountApplied = document.getElementById('discount-applied');
+    const discountAmountDisplay = document.getElementById('discount-amount');
+    const removeDiscountBtn = document.getElementById('remove-discount');
+
+    discountButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.id;
+            if (id === 'discount-5') discountPercent = 5;
+            else if (id === 'discount-10') discountPercent = 10;
+            else if (id === 'discount-15') discountPercent = 15;
+            else if (id === 'discount-custom') discountPercent = 20;
+
+            discountAmount = (baseTotal + serviceCharge + igv) * (discountPercent / 100);
+            discountAmountDisplay.textContent = '-S/. ' + discountAmount.toFixed(2);
+            discountApplied.classList.remove('hidden');
+
+            discountButtons.forEach(b => { b.classList.remove('border-electric-cyan'); b.classList.add('border-border-gray'); });
+            this.classList.add('border-electric-cyan');
+            this.classList.remove('border-border-gray');
+            updateTotal();
+        });
+    });
+
+    removeDiscountBtn.addEventListener('click', function() {
+        discountPercent = 0; discountAmount = 0;
+        discountApplied.classList.add('hidden');
+        discountButtons.forEach(b => { b.classList.remove('border-electric-cyan'); b.classList.add('border-border-gray'); });
+        updateTotal();
+    });
+
+    // --- Tip ---
+    const tipButtons = document.querySelectorAll('[id^="tip-"]');
+    const tipApplied = document.getElementById('tip-applied');
+    const tipAmountDisplay = document.getElementById('tip-amount');
+    const removeTipBtn = document.getElementById('remove-tip');
+
+    tipButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.id;
+            if (id === 'tip-5') tipPercent = 5;
+            else if (id === 'tip-10') tipPercent = 10;
+            else if (id === 'tip-15') tipPercent = 15;
+            else if (id === 'tip-custom') tipPercent = 8;
+
+            tipAmount = (baseTotal + serviceCharge + igv) * (tipPercent / 100);
+            tipAmountDisplay.textContent = '+S/. ' + tipAmount.toFixed(2);
+            tipApplied.classList.remove('hidden');
+
+            tipButtons.forEach(b => { b.classList.remove('border-electric-cyan'); b.classList.add('border-border-gray'); });
+            this.classList.add('border-electric-cyan');
+            this.classList.remove('border-border-gray');
+            updateTotal();
+        });
+    });
+
+    removeTipBtn.addEventListener('click', function() {
+        tipPercent = 0; tipAmount = 0;
+        tipApplied.classList.add('hidden');
+        tipButtons.forEach(b => { b.classList.remove('border-electric-cyan'); b.classList.add('border-border-gray'); });
+        updateTotal();
+    });
+
+    // --- Payment method ---
+    const paymentButtons = document.querySelectorAll('[id^="payment-"]');
+    paymentButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            paymentButtons.forEach(b => {
+                b.classList.remove('border-electric-cyan', 'border-2');
+                b.classList.add('border-border-gray', 'border');
+                const icon = b.querySelector('.w-12');
+                icon.classList.remove('bg-electric-cyan');
+                icon.classList.add('bg-deep-black');
+                icon.querySelector('i').classList.remove('text-deep-black');
+                icon.querySelector('i').classList.add('text-gray-400');
+                const check = b.querySelector('.fa-check-circle');
+                if (check) { check.classList.remove('fa-solid', 'fa-check-circle', 'text-electric-cyan'); check.classList.add('fa-regular', 'fa-circle', 'text-gray-400'); }
+            });
+            this.classList.add('border-electric-cyan', 'border-2');
+            this.classList.remove('border-border-gray', 'border');
+            const icon = this.querySelector('.w-12');
+            icon.classList.add('bg-electric-cyan'); icon.classList.remove('bg-deep-black');
+            icon.querySelector('i').classList.add('text-deep-black'); icon.querySelector('i').classList.remove('text-gray-400');
+            const check = this.querySelector('i:last-child');
+            check.classList.add('fa-solid', 'fa-check-circle', 'text-electric-cyan');
+            check.classList.remove('fa-regular', 'fa-circle', 'text-gray-400');
+        });
+    });
+
+    function updateTotal() {
+        let total = baseTotal + serviceCharge + igv - discountAmount + tipAmount;
+        document.getElementById('final-total').textContent = 'S/. ' + total.toFixed(2);
+        let breakdown = 'Base: S/. ' + baseTotal.toFixed(2) + ' + Servicio: S/. ' + serviceCharge.toFixed(2) + ' + IGV: S/. ' + igv.toFixed(2);
+        if (discountAmount > 0) breakdown += ' - Desc: S/. ' + discountAmount.toFixed(2);
+        if (tipAmount > 0) breakdown += ' + Propina: S/. ' + tipAmount.toFixed(2);
+        document.getElementById('breakdown-text').textContent = breakdown;
+    }
+
+    // --- Cobrar → show comprobante modal first ---
+    document.getElementById('cobrar-btn').addEventListener('click', function() {
+        openModal('modal-comprobante');
+    });
+
+    // --- Comprobante type selection ---
+    document.querySelectorAll('.comprobante-opt').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.comprobante-opt').forEach(b => {
+                b.classList.remove('bg-electric-cyan/10', 'border-electric-cyan');
+                b.classList.add('bg-deep-black', 'border-border-gray');
+                b.querySelector('i:first-child')?.classList.replace('text-electric-cyan', 'text-gray-400');
+                const ic = b.querySelector('i:last-child');
+                ic.classList.replace('fa-circle-check', 'fa-circle');
+                ic.classList.replace('text-electric-cyan', 'text-border-gray');
+            });
+            this.classList.remove('bg-deep-black', 'border-border-gray');
+            this.classList.add('bg-electric-cyan/10', 'border-electric-cyan');
+            this.querySelector('i:first-child')?.classList.replace('text-gray-400', 'text-electric-cyan');
+            const ic = this.querySelector('i:last-child');
+            ic.classList.replace('fa-circle', 'fa-circle-check');
+            ic.classList.replace('text-border-gray', 'text-electric-cyan');
+
+            const facturaFields = document.getElementById('factura-fields');
+            facturaFields.classList.toggle('hidden', this.dataset.type !== 'factura');
+        });
+    });
+
+    // --- Confirm comprobante → success ---
+    document.getElementById('confirm-comprobante').addEventListener('click', function() {
+        closeAllModals();
+        const total = document.getElementById('final-total').textContent;
+        document.getElementById('success-total').textContent = total;
+        setTimeout(() => openModal('modal-success'), 200);
+    });
+
+    // --- Send to caja ---
+    document.getElementById('send-caja').addEventListener('click', function() {
+        showToast('Cuenta enviada a caja');
+    });
+
+    // --- Print receipt ---
+    document.getElementById('btn-print-receipt')?.addEventListener('click', function() {
+        showToast('Boleta enviada a impresora');
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head>
+<html lang="es"><head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -65,6 +65,31 @@
         .glow-blue {
             box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
         }
+        .modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-sheet {
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .modal-overlay.active .modal-sheet {
+            transform: translateY(0);
+        }
+        .toast-notification {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
     </style>
 </head>
 <body class="bg-deep-black text-white">
@@ -105,25 +130,25 @@
     <section id="table-grid" class="mt-6 px-5">
         <div class="grid grid-cols-2 gap-4">
             
-            <div id="table-01" class="aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center">
+            <div id="table-01" class="table-card aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-success-green transition-colors" data-status="libre" data-mesa="01">
                 <i class="fa-regular fa-user text-success-green text-2xl mb-3"></i>
                 <h3 class="text-lg font-bold font-grotesk text-white mb-1">Mesa 01</h3>
                 <span class="text-sm font-medium text-success-green font-inter">Libre</span>
             </div>
 
-            <div id="table-02" class="aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center">
+            <div id="table-02" class="table-card aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-success-green transition-colors" data-status="libre" data-mesa="02">
                 <i class="fa-regular fa-user text-success-green text-2xl mb-3"></i>
                 <h3 class="text-lg font-bold font-grotesk text-white mb-1">Mesa 02</h3>
                 <span class="text-sm font-medium text-success-green font-inter">Libre</span>
             </div>
 
-            <div id="table-03" class="aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center">
+            <div id="table-03" class="table-card aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-success-green transition-colors" data-status="libre" data-mesa="03">
                 <i class="fa-regular fa-user text-success-green text-2xl mb-3"></i>
                 <h3 class="text-lg font-bold font-grotesk text-white mb-1">Mesa 03</h3>
                 <span class="text-sm font-medium text-success-green font-inter">Libre</span>
             </div>
 
-            <div id="table-04" class="aspect-square bg-neon-blue/10 border-2 border-neon-blue rounded-2xl p-4 flex flex-col items-center justify-between glow-blue">
+            <div id="table-04" class="table-card aspect-square bg-neon-blue/10 border-2 border-neon-blue rounded-2xl p-4 flex flex-col items-center justify-between glow-blue cursor-pointer hover:border-blue-400 transition-colors" data-status="ocupada" data-mesa="04" data-total="145" data-time="45">
                 <div class="flex-1 flex flex-col items-center justify-center">
                     <h3 class="text-xl font-bold font-grotesk text-white mb-2">Mesa 04</h3>
                 </div>
@@ -132,7 +157,7 @@
                 </div>
             </div>
 
-            <div id="table-05" class="aspect-square bg-neon-blue/10 border-2 border-neon-blue rounded-2xl p-4 flex flex-col items-center justify-between glow-blue">
+            <div id="table-05" class="table-card aspect-square bg-neon-blue/10 border-2 border-neon-blue rounded-2xl p-4 flex flex-col items-center justify-between glow-blue cursor-pointer hover:border-blue-400 transition-colors" data-status="ocupada" data-mesa="05" data-total="89" data-time="22">
                 <div class="flex-1 flex flex-col items-center justify-center">
                     <h3 class="text-xl font-bold font-grotesk text-white mb-2">Mesa 05</h3>
                 </div>
@@ -141,7 +166,7 @@
                 </div>
             </div>
 
-            <div id="table-06" class="aspect-square bg-alert-red/10 border-2 pulse-border rounded-2xl p-4 flex flex-col items-center justify-between relative">
+            <div id="table-06" class="table-card aspect-square bg-alert-red/10 border-2 pulse-border rounded-2xl p-4 flex flex-col items-center justify-between relative cursor-pointer" data-status="pagar" data-mesa="06" data-total="210" data-time="68">
                 <div class="absolute top-3 right-3 bg-alert-red px-2.5 py-1 rounded-lg">
                     <span class="text-xs font-bold text-white font-inter">💳 Pagar</span>
                 </div>
@@ -153,13 +178,13 @@
                 </div>
             </div>
 
-            <div id="table-07" class="aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center">
+            <div id="table-07" class="table-card aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-success-green transition-colors" data-status="libre" data-mesa="07">
                 <i class="fa-regular fa-user text-success-green text-2xl mb-3"></i>
                 <h3 class="text-lg font-bold font-grotesk text-white mb-1">Mesa 07</h3>
                 <span class="text-sm font-medium text-success-green font-inter">Libre</span>
             </div>
 
-            <div id="table-08" class="aspect-square bg-neon-blue/10 border-2 border-neon-blue rounded-2xl p-4 flex flex-col items-center justify-between glow-blue">
+            <div id="table-08" class="table-card aspect-square bg-neon-blue/10 border-2 border-neon-blue rounded-2xl p-4 flex flex-col items-center justify-between glow-blue cursor-pointer hover:border-blue-400 transition-colors" data-status="ocupada" data-mesa="08" data-total="62" data-time="15">
                 <div class="flex-1 flex flex-col items-center justify-center">
                     <h3 class="text-xl font-bold font-grotesk text-white mb-2">Mesa 08</h3>
                 </div>
@@ -168,13 +193,13 @@
                 </div>
             </div>
 
-            <div id="table-09" class="aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center">
+            <div id="table-09" class="table-card aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-success-green transition-colors" data-status="libre" data-mesa="09">
                 <i class="fa-regular fa-user text-success-green text-2xl mb-3"></i>
                 <h3 class="text-lg font-bold font-grotesk text-white mb-1">Mesa 09</h3>
                 <span class="text-sm font-medium text-success-green font-inter">Libre</span>
             </div>
 
-            <div id="table-10" class="aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center">
+            <div id="table-10" class="table-card aspect-square bg-success-green/5 border-2 border-success-green/30 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-success-green transition-colors" data-status="libre" data-mesa="10">
                 <i class="fa-regular fa-user text-success-green text-2xl mb-3"></i>
                 <h3 class="text-lg font-bold font-grotesk text-white mb-1">Mesa 10</h3>
                 <span class="text-sm font-medium text-success-green font-inter">Libre</span>
@@ -185,51 +210,236 @@
 
 </div>
 
-<div id="action-sheet" class="fixed bottom-20 left-0 right-0 bg-charcoal border-t-2 border-neon-blue rounded-t-3xl px-5 pt-5 pb-6">
+<!-- Action Sheet (dynamic - updates on table selection) -->
+<div id="action-sheet" class="fixed bottom-20 left-0 right-0 bg-charcoal border-t-2 border-neon-blue rounded-t-3xl px-5 pt-5 pb-6 z-30 transition-transform" style="transform: translateY(0);">
     <div class="flex items-center justify-between mb-5">
         <div>
-            <h3 class="text-xl font-bold font-grotesk text-white">Mesa 04</h3>
-            <p class="text-sm text-gray-400 font-inter mt-0.5">Ocupada · 45 minutos</p>
+            <h3 id="sheet-mesa-name" class="text-xl font-bold font-grotesk text-white">Mesa 04</h3>
+            <p id="sheet-mesa-info" class="text-sm text-gray-400 font-inter mt-0.5">Ocupada · 45 minutos</p>
         </div>
         <div class="bg-neon-blue/20 px-4 py-2 rounded-xl">
-            <span class="text-lg font-bold text-neon-blue font-grotesk">S/. 145</span>
+            <span id="sheet-mesa-total" class="text-lg font-bold text-neon-blue font-grotesk">S/. 145</span>
         </div>
     </div>
     <div class="flex gap-3">
-        <button class="flex-1 bg-transparent border-2 border-border-gray text-white font-semibold text-sm py-3.5 px-4 rounded-xl font-inter flex items-center justify-center gap-2">
-            <i class="fa-solid fa-plus text-base"></i>
-            Agregar Item
-        </button>
-        <button class="flex-1 bg-electric-cyan text-deep-black font-bold text-sm py-3.5 px-4 rounded-xl font-inter flex items-center justify-center gap-2">
+        <a href="/pos/mesa/index.html" id="btn-ver-mesa" class="flex-1 bg-transparent border-2 border-border-gray text-white font-semibold text-sm py-3.5 px-4 rounded-xl font-inter flex items-center justify-center gap-2 min-h-[48px]">
+            <i class="fa-solid fa-eye text-base"></i>
+            Ver Pedido
+        </a>
+        <a href="/pos/checkout/index.html" id="btn-cobrar" class="flex-1 bg-electric-cyan text-deep-black font-bold text-sm py-3.5 px-4 rounded-xl font-inter flex items-center justify-center gap-2 min-h-[48px]">
             <i class="fa-solid fa-credit-card text-base"></i>
             Cobrar
-        </button>
+        </a>
     </div>
 </div>
 
-<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray">
+<!-- Modal: Nueva Orden (mesa libre) -->
+<div id="modal-nueva-orden" class="modal-overlay fixed inset-0 bg-black/70 z-50 flex items-end justify-center">
+    <div class="modal-sheet w-full max-w-md bg-charcoal rounded-t-3xl p-6 pb-8">
+        <div class="w-10 h-1 bg-border-gray rounded-full mx-auto mb-6"></div>
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-12 h-12 bg-success-green/20 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-plus text-success-green text-xl"></i>
+            </div>
+            <div>
+                <h3 id="modal-mesa-title" class="text-lg font-bold font-grotesk text-white">Abrir Mesa 01</h3>
+                <p class="text-xs text-gray-400 font-inter">Crear nueva orden</p>
+            </div>
+        </div>
+
+        <div class="space-y-4 mb-6">
+            <div>
+                <label class="text-sm text-gray-400 font-inter block mb-2">Número de personas</label>
+                <div class="flex items-center gap-4 justify-center">
+                    <button id="btn-personas-minus" class="w-12 h-12 bg-deep-black border border-border-gray rounded-xl flex items-center justify-center text-white text-xl min-w-[48px] min-h-[48px]">
+                        <i class="fa-solid fa-minus"></i>
+                    </button>
+                    <span id="personas-count" class="text-3xl font-bold font-grotesk text-white w-12 text-center">2</span>
+                    <button id="btn-personas-plus" class="w-12 h-12 bg-deep-black border border-border-gray rounded-xl flex items-center justify-center text-white text-xl min-w-[48px] min-h-[48px]">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-sm text-gray-400 font-inter block mb-2">Zona</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button class="zona-opt bg-electric-cyan/10 border border-electric-cyan text-electric-cyan font-semibold text-sm py-3 rounded-xl font-inter" data-zona="salon">Salón</button>
+                    <button class="zona-opt bg-deep-black border border-border-gray text-gray-400 font-semibold text-sm py-3 rounded-xl font-inter" data-zona="terraza">Terraza</button>
+                    <button class="zona-opt bg-deep-black border border-border-gray text-gray-400 font-semibold text-sm py-3 rounded-xl font-inter" data-zona="barra">Barra</button>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-sm text-gray-400 font-inter block mb-2">Nota (opcional)</label>
+                <input type="text" placeholder="Ej: cumpleaños, alergia a mariscos..." class="w-full bg-deep-black border border-border-gray rounded-xl py-3 px-4 text-white font-inter text-sm focus:border-electric-cyan focus:outline-none transition-colors placeholder-gray-600">
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <a href="/pos/mesa/index.html" id="btn-confirm-nueva-orden" class="w-full bg-success-green text-deep-black font-bold font-grotesk py-4 rounded-xl min-h-[52px] hover:bg-green-400 transition-colors flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check"></i>
+                Abrir Mesa
+            </a>
+            <button class="btn-close-modal w-full bg-border-gray text-gray-300 font-semibold font-grotesk py-4 rounded-xl min-h-[52px]">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast-notification fixed bottom-24 left-4 right-4 z-[60] bg-success-green text-deep-black px-4 py-3 rounded-xl flex items-center gap-3 shadow-lg max-w-md mx-auto">
+    <i class="fa-solid fa-circle-check text-lg"></i>
+    <span id="toast-message" class="text-sm font-semibold font-grotesk">Acción completada</span>
+</div>
+
+<!-- Bottom Nav -->
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-deep-black border-t border-border-gray z-40">
     <div class="flex items-center justify-around h-20 px-3">
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        <a href="/home/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-house text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">Home</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/pos/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-utensils text-electric-cyan text-xl"></i>
             <span class="text-xs font-medium text-electric-cyan font-inter">POS</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/stock/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-box-open text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">Stock</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/chat/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-robot text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">Chat</span>
-        </button>
-        <button class="flex flex-col items-center justify-center gap-1 min-w-[44px]">
+        </a>
+        <a href="/menu/index.html" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px]">
             <i class="fa-solid fa-bars text-gray-400 text-xl"></i>
             <span class="text-xs font-medium text-gray-400 font-inter">Menú</span>
-        </button>
+        </a>
     </div>
 </nav>
+
+<script>
+window.addEventListener('load', function() {
+    const actionSheet = document.getElementById('action-sheet');
+    const sheetName = document.getElementById('sheet-mesa-name');
+    const sheetInfo = document.getElementById('sheet-mesa-info');
+    const sheetTotal = document.getElementById('sheet-mesa-total');
+    let selectedTable = document.getElementById('table-04');
+
+    // --- Modal utilities ---
+    function openModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) { modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeAllModals() {
+        document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+        document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.modal-overlay').forEach(o => {
+        o.addEventListener('click', function(e) { if (e.target === this) closeAllModals(); });
+    });
+    document.querySelectorAll('.btn-close-modal').forEach(b => {
+        b.addEventListener('click', closeAllModals);
+    });
+
+    // --- Toast ---
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        document.getElementById('toast-message').textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // --- Table click ---
+    function selectTable(card) {
+        // Remove previous selection ring
+        document.querySelectorAll('.table-card').forEach(c => c.classList.remove('ring-2', 'ring-electric-cyan'));
+        card.classList.add('ring-2', 'ring-electric-cyan');
+        selectedTable = card;
+
+        const mesa = card.dataset.mesa;
+        const status = card.dataset.status;
+
+        if (status === 'libre') {
+            // Open new order modal
+            document.getElementById('modal-mesa-title').textContent = 'Abrir Mesa ' + mesa;
+            openModal('modal-nueva-orden');
+            actionSheet.style.transform = 'translateY(100%)';
+        } else {
+            // Show action sheet with table info
+            actionSheet.style.transform = 'translateY(0)';
+            sheetName.textContent = 'Mesa ' + mesa;
+            const time = card.dataset.time || '—';
+            const total = card.dataset.total || '0';
+            sheetInfo.textContent = (status === 'pagar' ? 'Pedir cuenta' : 'Ocupada') + ' · ' + time + ' minutos';
+            sheetTotal.textContent = 'S/. ' + total;
+
+            // Update border color
+            if (status === 'pagar') {
+                actionSheet.classList.remove('border-neon-blue');
+                actionSheet.classList.add('border-alert-red');
+            } else {
+                actionSheet.classList.remove('border-alert-red');
+                actionSheet.classList.add('border-neon-blue');
+            }
+        }
+    }
+
+    document.querySelectorAll('.table-card').forEach(card => {
+        card.addEventListener('click', function() { selectTable(this); });
+    });
+
+    // --- Personas counter ---
+    let personas = 2;
+    document.getElementById('btn-personas-minus').addEventListener('click', function() {
+        if (personas > 1) { personas--; document.getElementById('personas-count').textContent = personas; }
+    });
+    document.getElementById('btn-personas-plus').addEventListener('click', function() {
+        if (personas < 20) { personas++; document.getElementById('personas-count').textContent = personas; }
+    });
+
+    // --- Zona selection ---
+    document.querySelectorAll('.zona-opt').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.zona-opt').forEach(b => {
+                b.classList.remove('bg-electric-cyan/10', 'border-electric-cyan', 'text-electric-cyan');
+                b.classList.add('bg-deep-black', 'border-border-gray', 'text-gray-400');
+            });
+            this.classList.remove('bg-deep-black', 'border-border-gray', 'text-gray-400');
+            this.classList.add('bg-electric-cyan/10', 'border-electric-cyan', 'text-electric-cyan');
+        });
+    });
+
+    // --- Filter tabs ---
+    const filterBtns = document.querySelectorAll('#filter-section button');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterBtns.forEach(b => {
+                b.classList.remove('bg-white', 'text-deep-black', 'font-semibold');
+                b.classList.add('bg-charcoal', 'border', 'border-border-gray', 'text-gray-300', 'font-medium');
+            });
+            this.classList.remove('bg-charcoal', 'border', 'border-border-gray', 'text-gray-300', 'font-medium');
+            this.classList.add('bg-white', 'text-deep-black', 'font-semibold');
+        });
+    });
+
+    // --- Header tabs (Mapa/Rápido/Caja) ---
+    const headerTabs = document.querySelectorAll('#header button');
+    headerTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            headerTabs.forEach(t => {
+                t.classList.remove('bg-electric-cyan/10', 'border', 'border-electric-cyan/30');
+                t.querySelector('span').classList.remove('text-electric-cyan');
+                t.querySelector('span').classList.add('text-gray-400');
+            });
+            this.classList.add('bg-electric-cyan/10', 'border', 'border-electric-cyan/30');
+            this.querySelector('span').classList.remove('text-gray-400');
+            this.querySelector('span').classList.add('text-electric-cyan');
+        });
+    });
+});
+</script>
 
 </body></html>
